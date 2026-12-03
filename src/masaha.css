@@ -1,0 +1,271 @@
+@font-face{font-family:MasahaArabic;src:url('/fonts/NotoSansArabic-Regular.ttf') format('truetype');font-display:swap;font-weight:400}
+@media screen{
+html:root{--primary:#536cd1;--primary-dark:#4058b6;--primary-hover:#465fc3;--secondary:#526bc7;--link:#536bc6;--accent:#536cd1;--accent-hover:#465fc3;--accent-2:#8698df;--accent-text:#5c74c5;--on-accent:#fff;--bg-light:#f1f4fa;--surface:#fff;--border:#e6ebf4;--border-strong:#dce4f1;--text-dark:#253650;--muted:#7888a0;--surface-glass:#fff;--surface-glass-thin:#f7f9ff;--border-glass:#e5eaf4;--card-shadow:none;--card-shadow-hover:0 8px 24px #3a507410;--scene-bg:#f1f4fa;--scene-text:#253650;--scene-sub:#7888a0;--scene-input-border:#dce4f1;--scene-input-bg:#fff;--scene-card:#fff;--scene-card-border:#e6ebf4;--scene-hazard:#536cd1}
+html[data-theme=dark]{--primary:#7891ed;--primary-hover:#8ea4f0;--secondary:#7891ed;--link:#9caff3;--accent:#7891ed;--accent-hover:#8ea4f0;--accent-text:#a8b8f4;--on-accent:#15213a;--bg-light:#111925;--surface:#192334;--border:#2a374d;--border-strong:#3b4c66;--text-dark:#e0e7f4;--muted:#9baac1;--surface-glass:#192334;--surface-glass-thin:#162031;--border-glass:#2a374d;--scene-bg:#111925;--scene-text:#e0e7f4;--scene-sub:#9baac1;--scene-input-bg:#192334;--scene-input-border:#3b4c66;--scene-card:#192334;--scene-card-border:#2a374d}
+html body,.erp-root,.erp-root input,.erp-root select,.erp-root textarea,.erp-root button{font-family:MasahaArabic,'Segoe UI',Tahoma,sans-serif!important}html body{background:var(--bg-light);color:var(--text-dark)}.masaha-root{min-height:100vh;background:var(--bg-light);font-size:13px;line-height:1.6}.masaha-icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}.masaha-topbar{display:flex;align-items:center;gap:22px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 26px;height:80px;position:relative;z-index:35}.masaha-brand{display:flex;gap:9px;align-items:center;flex-shrink:0;text-align:right;min-width:102px}.masaha-brand>span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--link);font-size:27px;font-weight:700}.masaha-brand b{font-size:17px}.masaha-brand small{font-size:11px;color:var(--muted);display:block}.masaha-modules{display:flex;gap:18px;align-self:stretch;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}.masaha-modules>button{display:flex;gap:5px;align-items:center;white-space:nowrap;border-bottom:3px solid transparent;padding:3px 0 0;font-size:13px;color:var(--muted);flex-shrink:0}.masaha-modules>button>.masaha-icon{width:15px;height:15px}.masaha-modules>button.is-active{color:var(--link);border-color:var(--accent);font-weight:700}.masaha-modules>button:hover{color:var(--link)}.masaha-utilities{display:flex;gap:8px;align-items:center;color:var(--muted);flex-shrink:0}.masaha-utilities>button{background:transparent!important;border:0!important;width:30px!important;height:30px!important;min-width:30px!important;padding:3px!important}.masaha-user,.masaha-quick{position:relative}.masaha-avatar{border-radius:50%;border:1px solid var(--border);height:31px;width:31px;font-size:13px;background:var(--surface)}.masaha-dropdown{position:absolute;top:calc(100% + 12px);inset-inline-end:0;z-index:70;min-width:210px;background:var(--surface);border:1px solid var(--border);box-shadow:0 12px 36px #2336531a;border-radius:8px;padding:10px}.masaha-dropdown>b,.masaha-dropdown>small{display:block;padding:6px 9px}.masaha-dropdown>small{color:var(--muted);font-size:13px}.masaha-dropdown>button{display:flex;align-items:center;gap:10px;padding:11px 9px;text-align:right;width:100%;border-radius:5px;font-size:12px;color:var(--text-dark)}.masaha-dropdown>button:hover{background:var(--bg-light)}.masaha-search{width:32px;position:relative}.masaha-search::before{content:'';display:block;position:absolute;width:12px;height:12px;border:1.6px solid var(--muted);border-radius:50%;top:8px;right:7px;pointer-events:none}.masaha-search::after{content:'';position:absolute;width:7px;height:1.6px;background:var(--muted);transform:rotate(45deg);top:21px;right:18px;pointer-events:none}.masaha-search input{background:transparent!important;border-color:transparent!important;color:transparent!important;cursor:pointer;font-size:0!important;width:32px!important;height:32px;padding:0!important;min-height:32px}.masaha-search:focus-within{width:32px}.masaha-search:focus-within>div{position:absolute;top:-17px;inset-inline-end:0;width:330px;max-width:calc(100vw - 28px);z-index:80}.masaha-search:focus-within input{background:var(--surface)!important;border-color:var(--border-strong)!important;color:var(--text-dark)!important;font-size:13px!important;width:100%!important;padding:10px 12px!important;height:42px;cursor:text}.masaha-search:focus-within::before,.masaha-search:focus-within::after{display:none}.masaha-subnav{display:flex;gap:26px;min-height:49px;padding:0 34px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:thin}.masaha-subnav>button{font-size:13px;color:var(--muted);padding:13px 0;border-bottom:2px solid transparent;white-space:nowrap}.masaha-subnav>button.is-active{color:var(--link);border-color:var(--accent)}.erp-root .erp-main{background:var(--bg-light);min-height:calc(100vh - 129px);padding:0}.erp-root .erp-main .erp-workspace{max-width:1600px;margin:auto;padding:28px 34px 24px}.masaha-page-heading{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-bottom:25px}.masaha-eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.masaha-page-heading h1{font-size:25px;line-height:1.7;font-weight:700;margin:0}.masaha-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border:1px solid var(--primary);padding:9px 14px;border-radius:6px;min-height:38px;font-size:13px;white-space:nowrap}.masaha-primary .masaha-icon{width:16px;height:16px}.masaha-footer{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted);padding:25px 0 0}.erp-root .masaha-original-title{display:none}.erp-root .erp-workspace>.page-enter>div{padding:0;max-width:none;margin:0;gap:20px}.erp-root .erp-workspace h2{font-size:15px;font-weight:700}.erp-root .erp-workspace h3{font-size:13px;font-weight:700}.erp-root .erp-workspace :where(.rounded-2xl,.rounded-xl){border-radius:11px;box-shadow:none}.erp-root .erp-workspace :where(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){border-radius:6px;border-color:var(--border-strong);background:var(--surface);color:var(--text-dark);font-size:12px;box-shadow:none;min-height:43px}.erp-root .erp-workspace :where(input,select,textarea):focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}.erp-root .erp-workspace :where(button,a,summary):focus-visible,.masaha-root :where(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px}.erp-root .erp-workspace input[type=checkbox],.erp-root .erp-workspace input[type=radio]{accent-color:var(--primary)}.erp-root .erp-workspace label{font-size:13px;font-weight:500;color:var(--muted)}.erp-root .erp-workspace button{border-radius:6px;font-size:12px;font-weight:500}.erp-root .erp-workspace :where(.shadow-sm,.shadow-md,.shadow-lg){box-shadow:none}.erp-root .erp-workspace .overflow-x-auto:has(>table:not(.xs-table)):not(.print-area *){border:1px solid var(--border);border-radius:10px;background:var(--surface)}.erp-root .erp-workspace table:not(.xs-table):not(.print-area *){border:0;border-collapse:collapse;font-size:12px;width:100%}.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) th{background:color-mix(in srgb,var(--bg-light) 35%,var(--surface));font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);border:0;border-bottom:1px solid var(--border);padding:12px 10px}.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td{font-size:12px;border:0;border-bottom:1px solid var(--border);padding:14px 10px;height:59px;background:transparent;vertical-align:middle}.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) tbody tr:nth-child(even){background:transparent}.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) tbody tr:hover{background:color-mix(in srgb,var(--accent) 4%,var(--surface))}.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td button{font-size:13px;font-weight:500}.erp-root .erp-workspace .ops-chip-row>button{border-radius:0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:11px 8px}.erp-root .erp-workspace .ops-chip-row>button[aria-pressed=true]{background:transparent;color:var(--link);border-color:var(--accent)}.erp-root .erp-workspace .ops-chip-row{gap:12px;border-bottom:1px solid var(--border)}.erp-root .erp-workspace .ops-filter-chip>summary{border-radius:5px;background:var(--surface);font-size:12px}.erp-root .erp-workspace .ops-searchbar>input{font-size:13px;min-height:35px;padding:8px 10px}.masaha-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.masaha-stats>article{display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 21px;min-width:0}.masaha-stats>article>div>span{font-size:13px;color:var(--muted)}.masaha-stats strong{display:flex;gap:7px;align-items:baseline;font-size:23px;font-weight:700;line-height:1.65;flex-wrap:wrap;letter-spacing:-.5px}.masaha-stats small{font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted)}.masaha-stat-icon{height:42px;width:42px;background:#eef1fe;color:#6576c4;display:grid;place-items:center;border-radius:11px;flex-shrink:0}.masaha-stat-icon.c1{background:#edf5f4;color:#5e9a95}.masaha-stat-icon.c2{background:#fbf4ea;color:#b6a27e}.masaha-stat-icon.c3{background:#f2eefb;color:#a493c1}.masaha-list-detail{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:20px;align-items:start}.masaha-list-detail.is-expanded{grid-template-columns:minmax(0,1fr)}.masaha-list-content{min-width:0}.masaha-list-content>div:not(.masaha-table-mode){background:var(--surface);border-radius:11px;overflow:visible!important;border:1px solid var(--border)}.masaha-table-mode{display:flex;gap:22px;padding:0 10px 12px}.masaha-table-mode button{font-size:13px!important;color:var(--muted);padding:7px 0;border-bottom:2px solid transparent;border-radius:0!important}.masaha-table-mode button[aria-pressed=true]{color:var(--link);border-color:var(--accent)}/* v8.0.3: إجماليات السجل السبعة ظاهرة من تاني (كانت متخبية بالستايل الجديد) */.masaha-list-content>.masaha-table-mode+div>.p-6{padding:16px 19px}.masaha-compact-table{border:0!important;border-radius:0!important;padding:0 16px}.masaha-compact-table th,.masaha-compact-table td{text-align:right!important}.masaha-compact-table td:first-child{width:29px}.masaha-compact-table td>small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.masaha-row-title{display:block;text-align:right;width:100%;font-size:12px!important;font-weight:600!important;min-height:40px}.masaha-row-title small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}.masaha-type-tag{display:inline-block;padding:3px 8px;font-size:12px;border-radius:5px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--link);white-space:nowrap}.masaha-compact-table tr.masaha-row-selected{background:color-mix(in srgb,var(--accent) 8%,var(--surface))!important}.masaha-compact-table tr.masaha-row-selected td:first-child{box-shadow:inset -3px 0 var(--accent)}.masaha-negative,.is-negative{color:#b47c85!important}.masaha-operation-detail,.masaha-empty-detail{background:var(--surface);border:1px solid var(--border);border-radius:11px;min-width:0;overflow:hidden;position:sticky;top:20px}.masaha-detail-head{padding:18px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--border)}.masaha-detail-head>span{font-size:12px;color:var(--muted)}.masaha-detail-body{padding:21px}.masaha-detail-amount>span{font-size:13px;color:var(--muted)}.masaha-detail-amount strong{display:flex;gap:7px;align-items:baseline;font-size:30px;margin:6px 0 15px;letter-spacing:-.5px}.masaha-detail-amount small{font-size:12px;font-weight:400;color:var(--muted)}.masaha-detail-tags{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}.masaha-detail-tags>span{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--link);padding:3px 8px;border-radius:5px}.masaha-detail-body dl{margin:0}.masaha-detail-body dl>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:13px}.masaha-detail-body dt{color:var(--muted);flex-shrink:0;max-width:52%}.masaha-detail-body dd{margin:0;font-weight:600;text-align:left;overflow-wrap:anywhere}.masaha-detail-facts{padding:19px 0!important}.masaha-detail-calculation{background:color-mix(in srgb,var(--bg-light) 55%,var(--surface));border:1px solid var(--border);border-radius:8px;padding:10px 16px}.masaha-detail-more{padding:17px 0;color:var(--muted);font-size:13px}.masaha-detail-more summary{cursor:pointer}.masaha-detail-edit{width:100%;margin-top:20px}.masaha-detail-note{font-size:13px;color:var(--muted);line-height:1.9}.masaha-empty-detail{padding:45px 22px;color:var(--muted);font-size:12px;text-align:center}.masaha-form-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 326px!important;align-items:start!important;gap:20px!important}.masaha-form-panel{min-width:0}.masaha-form-panel>div.p-8{padding:25px}.masaha-form-panel>div.p-8>.grid{display:flex;border-bottom:1px solid var(--border);gap:25px;margin:-3px -25px 24px;padding:0 25px}.masaha-form-panel>div.p-8>.grid>button{padding:12px 0!important;border-radius:0!important;border:0!important;border-bottom:2px solid transparent!important;background:transparent!important;color:var(--muted)}.masaha-form-panel>div.p-8>.grid>button[class*=text-white]{border-color:var(--accent)!important;color:var(--link)}.masaha-form-panel>div.p-8>.grid.hidden{display:none!important}.erp-root .masaha-fields{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}.erp-root .masaha-fields>*{margin:0;min-width:0}.erp-root .masaha-fields>button,.erp-root .masaha-fields>div:has(>textarea),.erp-root .masaha-fields>div:has(input[type=file]),.erp-root .masaha-fields>div:has(>p):not(:has(>input[type=date])),.erp-root .masaha-fields>p{grid-column:1/-1}.erp-root .masaha-fields>button{width:auto;justify-self:start;min-width:135px;padding:10px 16px}.erp-root .masaha-fields>button+button{background:transparent}.masaha-summary{background:var(--surface);border:1px solid var(--border);border-radius:11px;position:sticky;top:20px;overflow:hidden}.masaha-summary>h3{padding:18px 21px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}.masaha-summary>h3>.masaha-icon{width:17px;height:17px;color:var(--muted)}.masaha-summary>dl{padding:12px 23px;margin:0}.masaha-summary>dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;font-size:12px}.masaha-summary dt{color:var(--muted);flex-shrink:0;max-width:50%}.masaha-summary dd{margin:0;font-weight:600;text-align:left;overflow-wrap:anywhere}.masaha-summary>dl>div:last-child{border-top:1px solid var(--border);margin-top:8px;padding-top:21px;color:var(--link)}.masaha-summary>p{margin:4px 19px 19px;padding:12px;background:var(--bg-light);font-size:12px;color:var(--muted);line-height:1.9;border-radius:6px}.erp-root .erp-home-tabs{background:transparent;padding:0 0 15px;border:0;gap:25px}.erp-root .erp-home-tabs button{font-size:13px;font-weight:500;padding:8px 0;border-bottom-width:2px}.erp-root .erp-dashboard{padding:0}.erp-root .dash-heading h1{font-size:25px;font-weight:700}.erp-root .dash-heading p{font-size:13px}.erp-root .dash-eyebrow{font-size:12px;color:var(--muted)}.erp-root .dash-role{display:none}.erp-root .dash-kpi{position:relative;padding:18px 22px;border-radius:11px;box-shadow:none}.erp-root .dash-kpi-icon{width:40px;height:40px;background:#eef1fe;color:#687cbe}.erp-root .dash-value strong{font-size:25px}.erp-root .dash-kpi-top{font-size:13px;font-weight:400}.erp-root .dash-kpi-bottom{font-size:12px}.erp-root .dash-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.erp-root .dash-panel,.erp-root .dash-secondary>div{border-radius:11px}.erp-root .dash-panel h2{font-size:13px}.erp-root .dash-bar{background:#8799df}.erp-root .dash-bar-column:last-child .dash-bar{background:#8799df}.erp-root .dash-period{font-size:13px;gap:15px}.erp-root .dash-segments{border:0;background:var(--surface);padding:0 12px;gap:18px}.erp-root .dash-segments>button{border-radius:0;background:transparent;font-size:13px;border-bottom:2px solid transparent;padding:11px 0}.erp-root .dash-segments>button[aria-pressed=true]{background:transparent;color:var(--link);border-color:var(--accent)}.erp-root .dash-table-scroll th,.erp-root .dash-table-scroll td{text-align:right!important}.erp-root .dash-workflow>button{gap:13px}.erp-root .dash-workflow>button>span{background:#f0f3ff;font-weight:500}.erp-root .dash-kpi-bottom small{line-height:1.8}.masaha-login-scene{min-height:100vh;background:var(--bg-light);display:grid;place-items:center;padding:50px 20px}.masaha-login-wrap{display:grid;grid-template-columns:1fr 1fr;width:min(1040px,100%);background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}.masaha-login-copy{background:color-mix(in srgb,var(--accent) 10%,var(--surface));padding:60px 42px;display:flex;flex-direction:column;align-items:flex-start}.masaha-login-logo{background:var(--surface);color:var(--link);width:55px;height:55px;border-radius:12px;display:grid;place-items:center;font-size:36px;font-weight:700}.masaha-login-copy h1{font-size:25px;margin:25px 0 12px;font-weight:700}.masaha-login-copy p{font-size:12px;color:var(--muted)}.masaha-login-art{display:flex;gap:25px;color:#95a6de;margin-top:85px}.masaha-login-art>.masaha-icon{width:50px;height:50px}.masaha-login-content{padding:45px 42px}.masaha-login-content>h2{font-size:24px;font-weight:700;margin-bottom:20px}.masaha-login-content .ls-card{border:0;box-shadow:none;background:transparent;padding:0;width:100%}.masaha-login-content .ls-card>p{font-size:12px;text-align:right;line-height:1.9}.masaha-login-content .ls-label{font-size:12px;color:var(--muted);display:block;margin-bottom:9px}.masaha-login-content .ls-input{min-height:47px;border:1px solid var(--border-strong);border-radius:6px;padding:10px 12px;background:var(--surface);color:var(--text-dark);font:inherit;width:100%}.masaha-login-content .ls-btn{background:var(--primary);color:#fff;border:0;border-radius:6px;padding:12px;width:100%;font-size:12px}.masaha-login-content .ls-hazard{display:none}.masaha-login-credit{grid-column:1/-1;padding:15px 20px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
+@media(max-width:1250px){.masaha-topbar{gap:15px;padding:0 20px}.masaha-modules{gap:16px}.masaha-list-detail{grid-template-columns:minmax(0,1fr) 300px}.erp-root .erp-main .erp-workspace{padding:25px 24px}.masaha-form-layout{grid-template-columns:minmax(0,1fr) 300px!important}.masaha-stats>article{padding:16px 15px;gap:11px}.masaha-stats strong{font-size:21px}}
+@media(max-width:1000px){.masaha-topbar{flex-wrap:wrap;height:auto;padding:14px 18px 0;gap:12px;justify-content:space-between}.masaha-modules{order:3;flex-basis:100%;min-height:53px;gap:25px}.masaha-modules>button{font-size:12px}.masaha-topbar .masaha-brand{min-width:auto}.masaha-utilities{margin-inline-start:auto}.masaha-subnav{padding:0 20px}.masaha-list-detail{grid-template-columns:minmax(0,1fr) 285px;gap:14px}.masaha-form-layout{grid-template-columns:minmax(0,1fr) 285px!important;gap:14px!important}.masaha-detail-body{padding:16px}.masaha-stats{gap:11px}.masaha-stats strong{font-size:20px}.masaha-stat-icon{width:33px;height:33px}.erp-root .masaha-fields{grid-template-columns:1fr}.erp-root .masaha-fields>*{grid-column:1!important}}
+@media(max-width:760px){.erp-root .erp-main .erp-workspace{padding:20px 14px}.masaha-page-heading{margin-bottom:20px}.masaha-page-heading h1{font-size:22px}.masaha-subnav{gap:23px}.masaha-list-detail,.masaha-form-layout{grid-template-columns:minmax(0,1fr)!important}.masaha-operation-detail,.masaha-summary{position:static}.masaha-operation-detail{margin-top:5px}.masaha-form-layout>.masaha-summary{order:-1}.masaha-summary>dl{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;padding:7px 18px}.masaha-summary>dl>div{font-size:13px;padding:9px 0;gap:10px}.masaha-summary>dl>div:last-child{margin:0;padding:9px 0;border:0}.masaha-summary>p{font-size:12px;margin:0 16px 15px}.masaha-summary>h3{padding:14px 18px}.masaha-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.masaha-stats>article{padding:13px;gap:9px}.masaha-stats strong{font-size:19px}.masaha-stats>article>div>span{font-size:12px}.masaha-stat-icon{width:28px;height:31px;border-radius:7px}.masaha-stat-icon .masaha-icon{width:16px;height:16px}.masaha-form-panel>div.p-8{padding:20px}.masaha-form-panel>div.p-8>.grid{margin-inline:-20px;padding-inline:20px}.erp-root .masaha-fields{gap:20px}.masaha-footer{font-size:11px;gap:10px}.masaha-compact-table{padding:0 7px}.erp-root .masaha-compact-table table td,.erp-root .masaha-compact-table table th{padding:12px 7px;font-size:12px;min-width:0}.masaha-compact-table td:nth-child(2){min-width:115px}.masaha-compact-table td:nth-child(4){white-space:nowrap}.masaha-row-title{font-size:13px!important}.masaha-row-title small{font-size:11px}.masaha-type-tag{font-size:11px;padding:3px 5px}.erp-root .dash-grid{grid-template-columns:1fr}.masaha-login-wrap{grid-template-columns:1fr}.masaha-login-copy{padding:30px}.masaha-login-copy h1{font-size:22px;margin:17px 0 9px}.masaha-login-copy p{font-size:13px}.masaha-login-art{display:none}.masaha-login-content{padding:30px}.masaha-login-content>h2{font-size:21px}.masaha-login-logo{width:43px;height:43px;font-size:28px}}
+@media(prefers-reduced-motion:reduce){.masaha-root *{animation:none!important;transition:none!important}}
+}
+@media print{.masaha-topbar,.masaha-subnav,.masaha-page-heading,.masaha-footer,.masaha-table-mode,.masaha-operation-detail,.masaha-summary,.masaha-stats{display:none!important}.masaha-list-detail{display:block}.masaha-root .masaha-original-title{display:block}.masaha-list-content{border:0}.masaha-form-layout{display:block}}
+@media screen{.erp-root .masaha-shortcuts>button{display:flex;align-items:center;gap:15px;margin:0 21px;padding:21px 0;border-bottom:1px solid var(--border);width:calc(100% - 42px);text-align:right}.erp-root .masaha-shortcuts>button:last-child{border:0}.masaha-shortcuts>button>.masaha-icon{color:#788bca}.masaha-shortcuts>button>span{flex:1;font-size:12px}.masaha-recent{margin-bottom:20px}.masaha-dashboard-extra{padding:14px 0;margin-bottom:15px}.masaha-dashboard-extra>summary{font-size:13px;color:var(--muted);cursor:pointer;padding:5px 0 15px}.masaha-supplies>.masaha-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.masaha-form-layout>form{margin:0!important}.masaha-root .erp-workspace>.page-enter>div.masaha-operations,.masaha-root .erp-workspace>.page-enter>div.masaha-supplies{display:block}.masaha-root .masaha-form-layout{display:grid}.masaha-login-content .ls-input:focus{outline:2px solid #91a4ed;outline-offset:2px}.masaha-operations .masaha-row-open{font-size:18px!important;color:var(--muted)}@media(max-width:760px){.masaha-supplies>.masaha-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}}
+@media screen{.erp-root.masaha-root{display:block;width:100%;max-width:100%;min-width:0}.masaha-root>.masaha-topbar,.masaha-root>.masaha-subnav,.masaha-root>.erp-main{width:100%;min-width:0}.masaha-root .erp-workspace,.masaha-root .page-enter{min-width:0}}
+
+@media screen{.masaha-full-table-hidden{display:none!important}.masaha-supplies .masaha-compact-table{margin-top:10px}.masaha-supplies .masaha-list-content>.masaha-table-mode+div>.p-6{padding-bottom:6px}.masaha-supplies .masaha-compact-table td:last-child button{font-size:18px;color:var(--muted)}}
+@media print{.masaha-compact-table{display:none!important}.masaha-full-table-hidden{display:block!important}}
+
+@media screen{.masaha-form-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px!important}.masaha-form-actions>button{width:auto;min-width:130px;padding:11px 20px}.masaha-quantity-strip{display:flex;gap:24px;justify-content:flex-start;font-size:13px;color:var(--muted);margin:-9px 3px 20px}.masaha-quantity-strip bdi{color:var(--text-dark);font-weight:600;margin-inline:6px}}
+@media print{.masaha-quantity-strip{display:none!important}}
+
+@font-face{font-family:MasahaArabic;src:url('/fonts/NotoSansArabic-SemiBold.ttf') format('truetype');font-display:swap;font-weight:600}
+@font-face{font-family:MasahaArabic;src:url('/fonts/NotoSansArabic-Bold.ttf') format('truetype');font-display:swap;font-weight:700 900}
+@media screen{.masaha-modules{gap:16px}.masaha-modules>button{font-size:13px;font-weight:600;color:var(--text-dark)}.masaha-modules>button.is-active{font-weight:700;color:var(--link)}.masaha-subnav>button{font-size:13px;font-weight:600;color:var(--text-dark)}.masaha-subnav>button.is-active{font-weight:700;color:var(--link)}.masaha-root .masaha-table-mode>button,.masaha-root .ops-chip-row>button,.masaha-root .ops-filter-chip>summary{font-size:12px!important;font-weight:600!important}.masaha-root .masaha-row-title,.masaha-root .dash-link{font-weight:600!important}.masaha-root .masaha-page-heading h1{font-weight:700}.masaha-root .masaha-dropdown>button{font-weight:600}@media(max-width:1000px){.masaha-modules>button{font-size:13px}.masaha-modules{gap:23px}}}
+
+@media screen{.masaha-brand-mark{display:block;width:36px;height:36px;flex:none;border-radius:8px}.masaha-brand{min-width:142px}.masaha-brand small{font-size:13px;font-weight:600;white-space:nowrap}.masaha-login-copy .masaha-login-tagline{font-size:16px;font-weight:600;margin:-7px 0 20px;color:var(--text-dark)}.masaha-login-copy>img.masaha-login-logo{display:block;background:transparent}.masaha-login-copy>h1{margin-bottom:10px}@media(max-width:1000px){.masaha-topbar .masaha-brand{min-width:142px}}@media(max-width:360px){.masaha-topbar{padding-inline:12px;gap:8px}.masaha-utilities{gap:4px}.masaha-utilities button[aria-label^="التنبيهات"]{min-width:32px;min-height:36px}}}
+
+/* ===== v8.0.3 — وضوح أعلى + كثافة عرض + أعمدة سجل العمليات + ألوان الحالات ===== */
+@media screen{
+html:root{
+ --primary:#4a5ecf;--primary-dark:#3d4fb8;--primary-hover:#4255c4;--secondary:#4a5ecf;--link:#4658c4;--accent:#4a5ecf;--accent-hover:#4255c4;--accent-2:#7c8ce0;--accent-text:#3f4fc0;--on-accent:#fff;
+ --text-dark:#1d2a44;--muted:#59677e;--border:#dfe5f0;--border-strong:#c2cde1;
+ --ok:#1c8a56;--warn:#c07a10;--err:#cf3f3f;
+}
+html[data-theme=dark]{
+ --primary:#2E4B7A;--primary-dark:#223A61;--primary-hover:#3A5C91;--secondary:#2E4B7A;--link:#8FB4F0;
+ --accent:#FF7A3D;--accent-hover:#FF9260;--accent-2:#FFC93C;--accent-text:#FF9E6B;--on-accent:#1F130A;
+ --bg-light:#0D1522;--surface:#16202F;--border:#263244;--border-strong:#36445A;
+ --text-dark:#E9EEF7;--muted:#93A1B7;
+ --surface-glass:rgba(22,32,47,.8);--surface-glass-thin:rgba(255,255,255,.07);--border-glass:rgba(255,255,255,.12);
+ --scene-bg:#0D1522;--scene-text:#E9EEF7;--scene-sub:#93A1B7;--scene-input-bg:#16202F;--scene-input-border:#36445A;--scene-card:#16202F;--scene-card-border:#263244;
+ --ok:#54c08c;--warn:#e0a44a;--err:#e06c6c;
+}
+
+/* نصوص أوضح وأحجام أقرأ */
+.erp-root .erp-workspace label{font-size:12px}
+.masaha-footer{font-size:13px}
+.masaha-eyebrow{font-size:13px}
+.masaha-detail-head>span,.masaha-detail-tags,.masaha-detail-more,.masaha-detail-note{font-size:13px}
+.masaha-stats small{font-size:13px}
+.erp-root .dash-kpi-top{font-size:12px}
+.erp-root .dash-kpi-bottom{font-size:13px}
+.masaha-modules>button{color:#43506a}
+.masaha-subnav>button{color:#43506a}
+html[data-theme=dark] .masaha-modules>button,html[data-theme=dark] .masaha-subnav>button{color:#a5b3cb}
+
+/* حقول بحدود باينة */
+.erp-root .erp-workspace :where(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){border-width:1px;border-style:solid;border-color:var(--border-strong)}
+.erp-root .erp-workspace .ops-searchbar>input{border:1px solid var(--border-strong)!important;background:var(--surface)!important;color:var(--text-dark)!important;font-size:12px;min-height:40px;padding:8px 12px}
+.erp-root .erp-workspace .ops-filter-chip>summary{font-size:13px;border:1px solid var(--border-strong)}
+
+/* البحث العام ظاهر دايمًا كخانة، مش أيقونة */
+.masaha-search{width:225px}
+.masaha-search>div{width:100%;max-width:none}
+.masaha-search::before{display:block;top:12px;right:12px;width:11px;height:11px;border-color:var(--muted)}
+.masaha-search::after{display:block;top:24px;right:24px;background:var(--muted)}
+.masaha-search input{background:var(--surface)!important;border:1px solid var(--border-strong)!important;color:var(--text-dark)!important;font-size:12px!important;width:100%!important;height:38px;min-height:38px;padding:8px 10px!important;padding-inline-start:33px!important;cursor:text;border-radius:6px}
+.masaha-search input::placeholder{color:var(--muted);opacity:.9}
+.masaha-search:focus-within{width:225px}
+.masaha-search:focus-within>div{position:static;width:100%;max-width:none}
+.masaha-search:focus-within input{background:var(--surface)!important;height:38px;padding:8px 10px!important;padding-inline-start:33px!important;font-size:12px!important}
+.masaha-search:focus-within::before,.masaha-search:focus-within::after{display:block}
+.masaha-search-results{min-width:330px;inset-inline-end:0;inset-inline-start:auto}
+@media(max-width:1000px){.masaha-search{width:190px}.masaha-search:focus-within{width:190px}}
+@media(max-width:760px){.masaha-search{width:150px}.masaha-search:focus-within{width:150px}.masaha-search-results{min-width:min(330px,calc(100vw - 30px))}}
+
+/* صفوف الجداول: افتراضي أريح (46px) + كثافة مضغوطة (37px) */
+.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) th{font-size:13px;padding:10px}
+.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td{padding:9px 10px;height:46px}
+.masaha-row-title{min-height:34px}
+html.masaha-compact-density .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td{padding:4px 10px;height:37px;font-size:12px}
+html.masaha-compact-density .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) th{padding:6px 10px}
+html.masaha-compact-density .erp-root .masaha-row-title{min-height:28px}
+html.masaha-compact-density .erp-root .masaha-compact-table td>small{margin-top:1px}
+
+/* أرقام: محاذاة رقمية ثابتة واتجاه سليم، والسالب أحمر واضح */
+.masaha-num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.masaha-negative,.is-negative{color:var(--err)!important;font-weight:600}
+
+/* شارة نوع العملية ملوّنة بمعنى */
+.masaha-type-tag{font-weight:600}
+.masaha-type-tag.t-run{background:#e2e9fb;color:#3d4fb8}
+.masaha-type-tag.t-fuel{background:#fce8d4;color:#b3691a}
+.masaha-type-tag.t-pay{background:#dcf0e4;color:#177246}
+html[data-theme=dark] .masaha-type-tag.t-run{background:#2b3a6e;color:#b9c6f5}
+html[data-theme=dark] .masaha-type-tag.t-fuel{background:#4d3a24;color:#f0b26b}
+html[data-theme=dark] .masaha-type-tag.t-pay{background:#234a36;color:#7fd6a4}
+
+/* كروت الأرقام: شريط ملخص أخف */
+.masaha-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.masaha-stats>article{padding:10px 14px;gap:10px;border-radius:9px}
+.masaha-stats strong{font-size:17px;letter-spacing:0}
+.masaha-stats>article>div>span{font-size:13px}
+.masaha-stat-icon{height:30px;width:30px;border-radius:8px}
+.masaha-stat-icon .masaha-icon{width:15px;height:15px}
+
+/* اختيار أعمدة سجل العمليات */
+.masaha-cols{position:relative;margin-inline-start:auto}
+.masaha-cols>button{font-size:13px;color:var(--text-dark);border:1px solid var(--border-strong);border-radius:6px;padding:6px 12px;background:var(--surface);font-weight:600}
+.masaha-cols>button:hover{border-color:var(--accent)}
+.masaha-cols-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:70;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 12px 36px #2336531a;padding:6px;min-width:175px}
+.masaha-cols-menu label{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-dark);padding:6px 8px;border-radius:5px;cursor:pointer;font-weight:500}
+.masaha-cols-menu label:hover{background:var(--bg-light)}
+
+/* تجميع أيام في سجل العمليات */
+.masaha-date-group td{background:color-mix(in srgb,var(--bg-light) 65%,var(--surface))!important;font-size:13px;font-weight:700;color:var(--text-dark);height:34px!important;padding:6px 12px!important}
+
+/* زرار كثافة العرض في الشريط العلوي */
+.masaha-utilities>button.masaha-density.is-on{color:var(--link);background:color-mix(in srgb,var(--accent) 12%,var(--surface))!important}
+
+/* لوحة «محتاج انتباه» + آخر الأحداث */
+.dash-attention{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:16px 20px;min-width:0}
+.dash-attention h2{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--text-dark);margin:0}
+.dash-attention h2 .masaha-icon{width:17px;height:17px;color:var(--warn)}
+.dash-att-list{display:grid;gap:8px;margin-top:12px}
+.dash-att-item{display:flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid var(--border);border-radius:8px;background:var(--bg-light)}
+.dash-att-item .cnt{background:#fce8d4;color:#b3691a;font-weight:700;border-radius:20px;min-width:26px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 8px}
+html[data-theme=dark] .dash-att-item .cnt{background:#4d3a24;color:#f0b26b}
+.dash-att-item .lbl{flex:1;font-size:12px;font-weight:600;color:var(--text-dark)}
+.dash-att-item button{font-size:13px;font-weight:700;color:var(--link);border:1px solid var(--border-strong);border-radius:6px;padding:6px 12px;background:var(--surface)}
+.dash-att-item button:hover{border-color:var(--accent)}
+.dash-att-ok{color:var(--ok);font-size:12px;font-weight:600;margin-top:10px;display:flex;gap:7px;align-items:center}
+.dash-events{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:16px 20px;min-width:0}
+.dash-events h2{font-size:14px;font-weight:700;color:var(--text-dark);margin:0}
+.dash-events ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px}
+.dash-events li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-dark)}
+.dash-events li:last-child{border-bottom:0}
+.dash-events li small{color:var(--muted);font-size:13px;white-space:nowrap}
+}
+
+/* v8.0.3: قائمة «المزيد» للشاشات الضيقة — باقي الأقسام تفضل متاحة من غير ما مربع البحث يختفي */
+.masaha-more{position:relative;align-self:stretch;display:flex;flex-shrink:0}
+.masaha-more>button{display:flex;gap:5px;align-items:center;white-space:nowrap;border:0;border-bottom:3px solid transparent;padding:3px 0 0;font-size:13px;color:var(--muted);background:transparent;cursor:pointer}
+.masaha-more>button>.masaha-icon{width:15px;height:15px}
+.masaha-more>button.is-active{color:var(--link);border-color:var(--accent);font-weight:700}
+.masaha-more>button:hover{color:var(--link)}
+.masaha-more .masaha-dropdown{display:flex;flex-direction:column;padding:6px;min-width:180px}
+.masaha-more .masaha-dropdown button{display:flex;gap:8px;align-items:center;width:100%;padding:8px 10px;font-size:12px;color:var(--text-dark);background:transparent;border:0;border-radius:8px;text-align:right;cursor:pointer}
+.masaha-more .masaha-dropdown button:hover{background:var(--bg-light)}
+.masaha-more .masaha-dropdown button.is-active{color:var(--link);font-weight:700;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+
+/* v8.0.3: الجدول الكامل (الافتراضي دلوقتي) أكثر إحكامًا وأوضح — صفوف أقصر زي السجل القديم */
+.erp-root .erp-workspace .masaha-list-detail.is-expanded table:not(.xs-table):not(.print-area *) td{height:auto;padding:8px 12px}
+.erp-root .erp-workspace .masaha-list-detail.is-expanded table:not(.xs-table):not(.print-area *) th{padding:9px 10px}
+
+/* v8.0.4: رفع مقاس التسميات والنصوص التوضيحية الرمادية لـ 13px حسب طلب المستخدم (كانت 11-12) */
+.erp-root .erp-workspace label{font-size:13px}
+.erp-root .erp-workspace :where(p,span,small,dt,summary).text-xs{font-size:13px}
+.erp-root .erp-workspace .masaha-legacy-stats span.text-xs{font-size:13px}
+.masaha-modules:has(+.masaha-more){flex:0 1 auto}
+.masaha-topbar:has(.masaha-more) .masaha-utilities{margin-inline-start:auto}
+.masaha-modules+.masaha-more{margin-inline-start:-2px}
+.masaha-more .masaha-dropdown{inset-inline-start:0;inset-inline-end:auto;top:calc(100% + 2px);min-width:210px;padding:0;overflow:hidden;border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 14px 34px #2336531f;gap:0}
+.masaha-more .masaha-dropdown button{border-radius:0;padding:13px 16px;font-size:13px;font-weight:500;border-bottom:1px solid var(--border);gap:11px;position:relative}
+.masaha-more .masaha-dropdown button:last-child{border-bottom:0}
+.masaha-more .masaha-dropdown button .masaha-icon{width:16px;height:16px;color:var(--muted);flex-shrink:0}
+.masaha-more .masaha-dropdown button:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--link)}
+.masaha-more .masaha-dropdown button:hover .masaha-icon{color:var(--link)}
+.masaha-more .masaha-dropdown button.is-active{background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--link);font-weight:700;box-shadow:inset -3px 0 var(--accent)}
+/* ===== حركة وسلاسة (شكل فقط، من غير أي تغيير في الشغل أو البيانات) ===== */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@keyframes masaha-pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes masaha-fade{from{opacity:0}to{opacity:1}}
+.masaha-dropdown{animation:masaha-pop .18s cubic-bezier(.2,.7,.2,1) both;transform-origin:top}
+.masaha-modules>button,.masaha-more>button,.masaha-subnav>button,.masaha-dropdown button,.masaha-utilities>button,.masaha-primary{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease}
+.erp-root .erp-workspace button:not(:disabled),.erp-root .erp-workspace a,.erp-root .erp-workspace summary{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .12s ease}
+.erp-root .erp-workspace button:not(:disabled):active,.masaha-primary:active,.masaha-modules>button:active{transform:scale(.97)}
+.erp-root .erp-workspace :where(input,select,textarea){transition:border-color .16s ease,box-shadow .16s ease}
+.erp-root .erp-workspace table:not(.xs-table) tbody tr{transition:background-color .15s ease}
+.erp-root .erp-workspace :where(.rounded-2xl,.rounded-xl){transition:box-shadow .2s ease,border-color .2s ease}
+.masaha-subnav,.masaha-modules,.erp-root .overflow-x-auto{scroll-behavior:smooth}
+.erp-root .erp-workspace .page-enter{animation:ui-rise .32s cubic-bezier(.2,.7,.2,1) backwards}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* ===== 24 نوفمبر: خط أكبر (أساس 14) ووسوم مسطحة بدل الدواير — شكل فقط ===== */
+.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td{font-size:14px}
+.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) th{font-size:13px}
+.erp-root .erp-workspace :where(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){font-size:14px}
+.erp-root .erp-workspace label{font-size:14px}
+.erp-root .erp-workspace button{font-size:13px}
+.erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td button{font-size:14px}
+.erp-root .erp-workspace :where(p,span,small,dt,summary).text-xs{font-size:13px}
+.erp-root .masaha-summary dt,.erp-root .masaha-summary dd,.erp-root .masaha-summary>dl>div{font-size:14px}
+.erp-root .erp-workspace .masaha-fields,.erp-root .erp-workspace .masaha-form-panel{font-size:14px}
+.erp-root .erp-workspace table:not(.xs-table) span.rounded-full{display:inline-block;border-radius:6px!important;border-color:transparent!important;padding:2px 10px!important;font-size:13px!important;line-height:1.7;font-weight:600;white-space:nowrap}
+@media print{.erp-root .erp-workspace span.rounded-full{border-radius:4px!important}}
+
+/* ===== حركة هادئة وواضحة (24 نوفمبر) — شكل فقط ===== */
+@keyframes masaha-pop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.masaha-dropdown{animation:masaha-pop .24s cubic-bezier(.22,.8,.3,1) backwards!important}
+@keyframes masaha-page{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.erp-root .erp-workspace .page-enter{animation:masaha-page .4s cubic-bezier(.22,.8,.3,1) backwards!important}
+@keyframes masaha-item{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.erp-root .erp-workspace .page-enter>div>*{animation:masaha-item .45s cubic-bezier(.22,.8,.3,1) backwards}
+.erp-root .erp-workspace .page-enter>div>*:nth-child(2){animation-delay:.05s}
+.erp-root .erp-workspace .page-enter>div>*:nth-child(3){animation-delay:.1s}
+.erp-root .erp-workspace .page-enter>div>*:nth-child(4){animation-delay:.15s}
+.erp-root .erp-workspace .page-enter>div>*:nth-child(n+5){animation-delay:.2s}
+.erp-root .erp-workspace .masaha-summary{transition:box-shadow .3s ease,transform .3s ease}
+.erp-root .erp-workspace .masaha-summary:hover{box-shadow:0 6px 18px #23365318;transform:translateY(-2px)}
+.erp-root .erp-workspace button:not(:disabled){transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.erp-root .erp-workspace .masaha-primary:hover{transform:translateY(-1px)}
+.erp-root .erp-workspace table:not(.xs-table) tbody tr{transition:background-color .2s ease}
+.erp-root .erp-workspace table:not(.xs-table) tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+
+/* شريط تمرير القايمة العلوية بيبان على الشاشات الضيقة: مخفي (التمرير شغال) */
+.masaha-modules{scrollbar-width:none}
+.masaha-modules::-webkit-scrollbar{display:none}
+
+/* طباعة الرئيسية: أكثر كثافة، الكروت تتقسم عادي بين الصفحات والفراغات أقل (للطباعة فقط) */
+@media print{
+  .erp-home{gap:8px!important;padding:0!important}
+  .erp-home *{break-inside:auto!important}
+  .erp-home tr{break-inside:avoid!important}
+  .erp-home article,.erp-home section{margin-top:0!important;margin-bottom:8px!important}
+  .erp-home .stat-card,.erp-home .masaha-summary{box-shadow:none!important}
+}
+@media print{
+  .masaha-icon{width:16px;height:16px}
+  .erp-home .dash-attention h2 .masaha-icon{width:17px!important;height:17px!important}
+}
+
+/* ===== تسجيل الدخول: الكارتين معكوسين + حركة هادية + آلة كاتبة (شكل فقط) ===== */
+.masaha-login-copy { order: 2; position: relative; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--primary) 10%, var(--surface)) 70%); }
+.masaha-login-content { order: 1; }
+.masaha-login-credit { order: 3; }
+.masaha-login-wrap { animation: masaha-login-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.masaha-login-copy::before, .masaha-login-copy::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; background: color-mix(in srgb, var(--accent) 18%, transparent); animation: masaha-login-float 9s ease-in-out infinite; }
+.masaha-login-copy::before { width: 260px; height: 260px; top: -90px; inset-inline-start: -80px; }
+.masaha-login-copy::after { width: 180px; height: 180px; bottom: -60px; inset-inline-end: -50px; animation-delay: -4s; }
+.masaha-login-copy > * { position: relative; z-index: 1; }
+.masaha-login-copy h1 { min-height: 2.6em; line-height: 1.45; }
+.masaha-login-logo { animation: masaha-login-pop .7s .15s cubic-bezier(.2,.9,.3,1.3) both; }
+.masaha-login-art > .masaha-icon { animation: masaha-login-bob 3.6s ease-in-out infinite; }
+.masaha-login-art > .masaha-icon:nth-child(2) { animation-delay: -1.2s; }
+.masaha-login-art > .masaha-icon:nth-child(3) { animation-delay: -2.4s; }
+.masaha-login-content > * { animation: masaha-login-rise .55s .2s cubic-bezier(.2,.7,.2,1) both; }
+.typewriter { display: inline-grid; vertical-align: baseline; }
+.typewriter > span { grid-area: 1 / 1; }
+.typewriter-ghost { visibility: hidden; }
+.typewriter-caret { display: inline-block; width: 2px; height: 1em; margin-inline-start: 3px; vertical-align: -.12em; background: var(--accent); animation: masaha-caret 1s steps(1) infinite; }
+@keyframes masaha-caret { 50% { opacity: 0; } }
+@keyframes masaha-login-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes masaha-login-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes masaha-login-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, 14px); } }
+@keyframes masaha-login-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) {
+  .masaha-login-wrap, .masaha-login-logo, .masaha-login-content > *, .masaha-login-art > .masaha-icon, .masaha-login-copy::before, .masaha-login-copy::after, .typewriter-caret { animation: none !important; }
+}
+
+/* ===== قائمة المستخدم: كارت واضح (الاسم + الدور + خروج) ===== */
+.masaha-user-menu { min-width: 250px; padding: 0; overflow: hidden; }
+.masaha-user-menu .masaha-user-card { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-bottom: 1px solid var(--border); }
+.masaha-user-menu .masaha-user-avatar { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 18px; font-weight: 700; }
+.masaha-user-menu .masaha-user-info { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.masaha-user-menu .masaha-user-info > b { display: block; padding: 0; font-size: 15px; font-weight: 700; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; }
+.masaha-user-menu .masaha-role-chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface); color: var(--link); border: 1px solid var(--border-strong); }
+.masaha-user-menu > button.masaha-logout { margin: 8px; width: calc(100% - 16px); padding: 11px 12px; gap: 10px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #B42318; }
+.masaha-user-menu > button.masaha-logout:hover { background: color-mix(in srgb, #B42318 9%, var(--surface)); }
+html[data-theme=dark] .masaha-user-menu > button.masaha-logout { color: #FF8A80; }
+.erp-root .masaha-fields{align-items:start;grid-auto-flow:row dense}
+.erp-root .masaha-fields>div.bg-amber-50,.erp-root .masaha-fields>div.bg-red-50{grid-column:1/-1}
+@media(max-width:760px){.erp-root .masaha-fields>div.bg-amber-50,.erp-root .masaha-fields>div.bg-red-50{grid-column:1!important}.erp-root .masaha-fields{grid-auto-flow:row}}

@@ -1,0 +1,26 @@
+/* ===== سلاسة الحركة (نسخة الديمو) — حركة قصيرة وخفيفة: opacity و translate بس، من غير ظلال متحركة ===== */
+@keyframes sm-in{from{opacity:0;transform:translate3d(0,5px,0)}to{opacity:1;transform:none}}
+.page-enter,
+.erp-root .erp-workspace .page-enter{animation:sm-in .16s ease-out backwards!important}
+/* مفيش حركة داخل حركة: الفورم جوّه الصفحة، والعناصر الابن، والكروت ما بيتحركوش لوحدهم */
+.page-enter .page-enter,
+.erp-root .erp-workspace .page-enter .page-enter,
+.erp-root .erp-workspace .page-enter>div>*,
+.erp-root .erp-workspace .page-enter>div>*:nth-child(n){animation:none!important;animation-delay:0s!important}
+.stat-card{animation:sm-in .16s ease-out backwards!important;animation-delay:0s!important;transition:transform .14s ease-out,border-color .14s ease-out}
+.stat-card:hover{transform:translate3d(0,-2px,0);box-shadow:var(--card-shadow)}
+/* الهوفر: transform بس + لون الحدود. من غير تحريك ظلال ولا ثقل */
+.apps-card{transition:transform .14s ease-out,border-color .14s ease-out;will-change:transform}
+.apps-card:hover{transform:translate3d(0,-2px,0);box-shadow:0 2px 10px rgba(58,85,217,.08)}
+.mod-tile{transition:transform .14s ease-out,border-color .14s ease-out}
+.mod-tile:hover,.mod-tile:focus-visible{box-shadow:none}
+.erp-root .erp-workspace :where(.rounded-2xl,.rounded-xl){transition:none}
+.erp-root .erp-workspace .masaha-summary{transition:none}
+.erp-root .erp-workspace .masaha-summary:hover{transform:none;box-shadow:none}
+.erp-root .erp-workspace button:not(:disabled),.erp-root .erp-workspace a,.erp-root .erp-workspace summary{transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+.erp-root .erp-workspace table:not(.xs-table) tbody tr{transition:none}
+.masaha-typecard{transition:background-color .12s ease,border-color .12s ease,color .12s ease!important;transform:none!important}
+.masaha-dropdown{animation-duration:.14s!important}
+.app-aside{transition-duration:.2s}
+.le-card{animation:sm-in .14s ease-out backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

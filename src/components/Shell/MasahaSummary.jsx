@@ -1,0 +1,3 @@
+import MasahaIcon from './MasahaIcon'
+export default function MasahaSummary({title='ملخص الحركة',items=[],note}) {return <aside className="masaha-summary"><h3><MasahaIcon name="file"/>{title}</h3><dl>{items.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value||'—'}</dd></div>)}</dl>{note&&<p>{note}</p>}</aside>}
+export function MasahaStats({items=[]}) {return <div className="masaha-stats">{items.map(([label,value,unit],i)=><article key={label}><span className={'masaha-stat-icon c'+i}><MasahaIcon name={['chart','clock','drop','wallet'][i%4]}/></span><div><span>{label}</span><strong><bdi>{value}</bdi><small>{unit}</small></strong></div></article>)}</div>}
