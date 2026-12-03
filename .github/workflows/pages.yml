@@ -1,4 +1,4 @@
-name: نشر الديمو على GitHub Pages
+name: نشر الموقع (الصفحة الرئيسية + الديمو)
 on:
   push:
     branches: [main]
@@ -19,11 +19,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: app/package-lock.json
+      - name: بناء الديمو
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - name: تجميع الموقع (الصفحة الرئيسية في الجذر والديمو في /demo)
+        run: |
+          mkdir _site
+          cp index.html 404.html favicon.svg .nojekyll _site/
+          cp -r fonts img _site/
+          cp -r app/dist _site/demo
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest

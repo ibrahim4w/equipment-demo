@@ -1,0 +1,3 @@
+import MasahaIcon from '../Shell/MasahaIcon'
+import Typewriter from './Typewriter'
+export default function LoginScene({children}){return <div className="masaha-login-scene" dir="rtl"><div className="masaha-login-wrap"><section className="masaha-login-copy"><img className="masaha-login-logo" src={`${import.meta.env.BASE_URL}icons/brand-mark.svg`} alt=""/><h1><Typewriter text="شركة النموذج للمقاولات والمعدات" /></h1><p>التشغيل والحسابات، في مساحة واحدة.</p><div className="masaha-login-art"><MasahaIcon name="box"/><MasahaIcon name="file"/><MasahaIcon name="wallet"/></div></section><section className="masaha-login-content"><h2>تسجيل الدخول</h2>{children}</section></div></div>}

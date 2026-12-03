@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════════
+   الشكل الموحّد — طبقة عرض فقط (v9.0)
+   لا تغيّر أي حساب أو صلاحية أو حفظ. كل القواعد على الشاشة فقط،
+   والطباعة (print-area) ما تتأثرش.
+   ═══════════════════════════════════════════════════════════════ */
+@media screen {
+
+  /* ── 1) إيقاع الصفحة ───────────────────────────────────── */
+  .masaha-topbar { height: 74px; padding: 0 24px; gap: 20px; }
+  .masaha-modules { gap: 16px; }
+  .masaha-subnav { min-height: 42px; padding: 0 30px; gap: 22px; }
+  .masaha-subnav > button { padding: 10px 0; font-size: 12.5px; }
+  .erp-root .erp-main { min-height: calc(100vh - 117px); }
+  .erp-root .erp-main .erp-workspace { padding: 16px 30px 20px; max-width: 1560px; }
+  .masaha-page-heading { margin-bottom: 14px; align-items: flex-start; gap: 14px; }
+  .masaha-page-heading h1 { font-size: 23px; line-height: 1.4; letter-spacing: -.3px; }
+  .masaha-eyebrow { font-size: 11px; margin-bottom: 2px; }
+  .masaha-footer { padding-top: 16px; font-size: 11px; }
+  .erp-root .erp-workspace > .page-enter > div { gap: 14px; }
+
+  /* ── 2) البطاقات والأسطح ───────────────────────────────── */
+  .erp-root .erp-workspace :where(.rounded-2xl, .rounded-xl) { border-radius: 14px; }
+  .masaha-list-content > div:not(.masaha-table-mode),
+  .masaha-operation-detail,
+  .masaha-empty-detail,
+  .masaha-summary,
+  .erp-root .dash-panel,
+  .erp-root .dash-secondary > div,
+  .dash-attention,
+  .dash-events { border-radius: 14px; }
+  .masaha-list-content > div:not(.masaha-table-mode) { border-color: var(--border); }
+  .masaha-detail-head { padding: 13px 18px; }
+  .masaha-detail-body { padding: 16px 18px; }
+  .masaha-detail-amount strong { font-size: 26px; margin: 4px 0 12px; }
+  .masaha-detail-body dl > div { padding: 9px 0; font-size: 12.5px; }
+  .masaha-detail-calculation { border-radius: 10px; padding: 9px 13px; }
+  .masaha-summary > h3 { padding: 13px 18px; font-size: 13px; }
+  .masaha-summary > dl { padding: 6px 18px; }
+  .masaha-summary > dl > div { padding: 11px 0; font-size: 12px; }
+  .masaha-summary > dl > div:last-child { padding-top: 15px; margin-top: 4px; }
+  .masaha-summary > p { margin: 2px 14px 14px; padding: 10px; font-size: 11.5px; }
+
+  /* ── 3) الجداول ────────────────────────────────────────── */
+  .erp-root .erp-workspace .overflow-x-auto:has(> table:not(.xs-table)):not(.print-area *) { border-radius: 12px; }
+  .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) { font-size: 12px; }
+  .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    padding: 9px 10px;
+    background: color-mix(in srgb, var(--bg-light) 55%, var(--surface));
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td {
+    height: 44px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--border);
+  }
+  .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) tbody tr:last-child td { border-bottom: 0; }
+  .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) td button { font-size: 12.5px; }
+  .masaha-row-title { min-height: 32px; font-size: 12.5px !important; }
+  .masaha-row-title small, .masaha-compact-table td > small { font-size: 11px; margin-top: 2px; }
+  .masaha-compact-table { padding: 0 12px; }
+  .masaha-date-group td { height: 30px !important; font-size: 11.5px; }
+
+  /* ── 4) النماذج ────────────────────────────────────────── */
+  .erp-root .erp-workspace label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .erp-root .erp-workspace :where(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) {
+    min-height: 42px;
+    font-size: 13px;
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+  .erp-root .erp-workspace :where(input, select, textarea)::placeholder { color: var(--muted); opacity: .85; }
+  .erp-root .erp-workspace .ops-searchbar > input { min-height: 38px; font-size: 12.5px; padding: 8px 11px; }
+  .masaha-form-panel > div.p-8 { padding: 22px; }
+  .erp-root .masaha-fields { gap: 18px 18px; }
+  .masaha-quantity-strip { margin: -6px 2px 16px; font-size: 12px; }
+  .masaha-form-actions > button { min-width: 120px; padding: 10px 18px; }
+  .masaha-detail-edit { margin-top: 16px; }
+
+  /* ── 5) الأزرار والشرائح ───────────────────────────────── */
+  .erp-root .erp-workspace button { border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+  .masaha-primary { border-radius: 8px; font-size: 13px; font-weight: 700; padding: 0 14px; }
+  .masaha-table-mode { gap: 18px; padding: 0 12px 8px; }
+  .masaha-table-mode button { font-size: 12.5px !important; padding: 8px 0; }
+  .erp-root .erp-workspace .ops-chip-row { gap: 16px; }
+  .erp-root .erp-workspace .ops-chip-row > button { padding: 9px 6px; font-size: 12.5px; }
+  .erp-root .erp-workspace .ops-filter-chip > summary { font-size: 12px; border-radius: 7px; }
+  .masaha-type-tag { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; }
+  .masaha-cols > button { font-size: 12px; padding: 6px 11px; border-radius: 7px; }
+
+  /* ── 6) شرائط الأرقام (الإحصاءات) ──────────────────────── */
+  .masaha-stats { gap: 10px; margin-bottom: 16px; }
+  .masaha-stats > article { padding: 10px 13px; border-radius: 12px; gap: 0; }
+  .masaha-stat-icon { display: none; }
+  .masaha-stats > article > div { display: flex; flex-direction: column-reverse; gap: 1px; width: 100%; }
+  .masaha-stats > article > div > span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .masaha-stats strong { font-size: 15px; line-height: 1.45; letter-spacing: 0; gap: 5px; }
+  .masaha-stats small { font-size: 10px; }
+
+  /* ── 7) لوحة البداية ───────────────────────────────────── */
+  .erp-root .dash-heading h1 { font-size: 23px; letter-spacing: -.3px; }
+  .erp-root .dash-heading p { font-size: 12px; }
+  .erp-root .dash-kpi { padding: 13px 16px; border-radius: 14px; }
+  .erp-root .dash-kpi-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .erp-root .dash-value strong { font-size: 22px; letter-spacing: -.4px; }
+  .erp-root .dash-kpi-top { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .erp-root .dash-kpi-bottom { font-size: 11px; }
+  .erp-root .dash-grid { gap: 12px; }
+  .erp-root .dash-segments > button { font-size: 12.5px; padding: 9px 0; }
+  .erp-root .dash-panel h2 { font-size: 13px; }
+  .dash-attention, .dash-events { padding: 14px 16px; }
+  .dash-attention h2, .dash-events h2 { font-size: 13px; }
+  .erp-root .dash-workflow > button { padding: 11px 0; }
+
+  /* ── 8) القوائم المنسدلة والنوافذ ──────────────────────── */
+  .masaha-dropdown { border-radius: 12px; padding: 8px; }
+  .masaha-more .masaha-dropdown { border-radius: 12px; }
+  .masaha-cols-menu { border-radius: 10px; }
+
+  /* ── 9) كروت نوع العملية (تسجيل عملية) ─────────────────── */
+  .masaha-typecards { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+  .masaha-typecards.hidden { display: none !important; }
+  .masaha-typecard {
+    display: flex; flex: 1 1 170px; max-width: 360px; align-items: center; gap: 9px;
+    min-height: 54px; padding: 8px 12px;
+    background: color-mix(in srgb, var(--bg-light) 70%, var(--surface));
+    border: 1.5px solid var(--border-strong);
+    border-radius: 12px; text-align: right; cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+  }
+  .masaha-typecard:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong)); }
+  .masaha-typecard-ic {
+    width: 28px; height: 28px; flex: 0 0 auto; border-radius: 9px;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    color: var(--link);
+  }
+  .masaha-typecard-ic .masaha-icon { width: 16px; height: 16px; }
+  .masaha-typecard-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .masaha-typecard-tx b { font-size: 12.5px; font-weight: 700; color: var(--text-dark); }
+  .masaha-typecard-tx small { font-size: 10px; font-weight: 600; color: var(--muted); }
+  .masaha-typecard.is-on {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--primary) 26%, transparent);
+  }
+  .masaha-typecard.is-on .masaha-typecard-tx b { color: var(--on-accent); }
+  .masaha-typecard.is-on .masaha-typecard-tx small { color: color-mix(in srgb, var(--on-accent) 78%, transparent); }
+  .masaha-typecard.is-on .masaha-typecard-ic { background: color-mix(in srgb, var(--on-accent) 18%, transparent); color: var(--on-accent); }
+
+  /* ── 10) الشاشات الضيقة ────────────────────────────────── */
+  @media (max-width: 900px) {
+    .erp-root .erp-main .erp-workspace { padding: 12px 14px 18px; }
+    .masaha-page-heading h1 { font-size: 20px; }
+    .masaha-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .masaha-typecard { flex: 1 1 100%; max-width: none; }
+  }
+}
