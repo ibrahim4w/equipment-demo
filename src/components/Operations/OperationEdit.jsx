@@ -9,6 +9,7 @@ import Attachments from '../common/Attachments';
 import MasahaSummary from '../Shell/MasahaSummary';
 import { fmtDate } from '../../utils/dates';
 import { scopeClientsQuery } from '../../utils/siteScope';
+import DateField from '../common/DateField'
 
 function mergeById(seedList, fetchedList) {
   const map = new Map();
@@ -355,12 +356,7 @@ export default function OperationEdit({
                 )}
               <div>
                 <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">التاريخ</label>
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-3 text-[var(--text-dark)] text-sm outline-none focus:border-[var(--accent)]"
-                />
+                <DateField value={date} onChange={setDate} className="w-full" />
               </div>
 
               <SearchableSelect

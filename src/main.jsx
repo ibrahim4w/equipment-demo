@@ -7,9 +7,10 @@ import { ThemeProvider } from './theme/ThemeContext'
 import ErrorBoundary from './components/common/ErrorBoundary'
 import './masaha.css'
 import './unified.css'
-import './smooth.css'
-import './demo-design.css'
-import './readability.css'
+import './look-smooth.css'
+import './look-v4.css'
+import './look-readability.css'
+import './look-v9.css'
 
 
 createRoot(document.getElementById('root')).render(

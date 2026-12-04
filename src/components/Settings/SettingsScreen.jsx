@@ -113,7 +113,7 @@ export default function SettingsScreen({ onNavigate }) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto p-6 space-y-5">
+    <div className="max-w-5xl mx-auto p-6 space-y-5 masaha-settings">
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
         <div className="px-6 pt-6 pb-2">
           <h2 className="masaha-original-title text-xl font-bold text-[var(--text-dark)]">الأسعار العامة</h2>

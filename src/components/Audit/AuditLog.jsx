@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabaseClient'
 import { useToast } from '../common/Toast'
+import { fmtDateTime } from '../../utils/dates'
 
 // كل الحقول اللي تتغيّر لازم تظهر هنا، خصوصًا الأسعار والصافي، عشان أي تعديل في السعر ما يعدّيش من غير ما يبان
 const FIELD_LABELS = {
@@ -269,7 +270,7 @@ export default function AuditLog() {
                   </div>
                   <span className="text-xs text-[var(--muted)] flex items-center gap-3">
                     {log.changed_by ? `${names.users.get(String(log.changed_by)) || 'مستخدم'} — ` : ''}
-                    {new Date(log.changed_at).toLocaleString('ar-EG-u-nu-latn')}
+                    {fmtDateTime(log.changed_at)}
                     <button
                       onClick={() => deleteLog(log.id)}
                       className="text-[var(--muted)] hover:text-red-500 hover:underline text-xs"
@@ -332,7 +333,7 @@ export default function AuditLog() {
               </div>
               <span className="text-xs text-[var(--muted)]">
                 {m.changed_by ? `${names.users.get(String(m.changed_by)) || 'مستخدم'} — ` : ''}
-                {new Date(m.changed_at).toLocaleString('ar-EG-u-nu-latn')}
+                {fmtDateTime(m.changed_at)}
               </span>
             </div>
           ))}

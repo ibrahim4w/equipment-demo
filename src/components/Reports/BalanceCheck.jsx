@@ -5,6 +5,7 @@ import { fetchAll } from '../../utils/fetchAll'
 import { localDate, fmtDate } from '../../utils/dates'
 import { num } from '../../utils/format'
 import { useHiddenSuppliers, fetchHiddenSuppliers, HiddenSuppliersCard, HideButton } from '../../utils/hiddenSuppliers.jsx'
+import DateField from '../common/DateField'
 
 /**
  * اعتماد ومراجعة الأرصدة (للمدير) — جدول واحد:
@@ -170,7 +171,7 @@ export default function BalanceCheck() {
         <div className="flex flex-wrap items-end gap-3 mb-3">
           <label className="text-sm text-[var(--muted)]">
             الأرصدة لحد تاريخ
-            <input type="date" value={asOf} max={localDate()} onChange={(e) => setAsOf(e.target.value)} className="block mt-1 border border-[var(--border)] rounded-md px-3 py-2 bg-[var(--surface)] text-[var(--text-dark)]" />
+            <DateField value={asOf} max={localDate()} onChange={setAsOf} className="mt-1" />
           </label>
           <button type="button" disabled={busy || previewLoading} onClick={approveAll} className="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-bold disabled:opacity-50">
             {busy ? 'بيتنفّذ…' : `اعتماد كل الموردين لحد ${fmtDate(asOf)}`}

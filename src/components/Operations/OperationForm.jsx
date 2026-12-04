@@ -1,4 +1,3 @@
-import LiveEntry from '../Demo/LiveEntry'
 import MasahaSummary from '../Shell/MasahaSummary'
 import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabaseClient'
@@ -13,6 +12,7 @@ import AnimatedFormBackground from '../common/AnimatedFormBackground'
 import { scopeClientsQuery } from '../../utils/siteScope'
 import ApprovalDialog from '../Approvals/ApprovalDialog'
 import { S as AP, blockedReason, reasonText as apReasonText, notifyChanged as apNotify } from '../../utils/approvalRequests'
+import DateField from '../common/DateField'
 
 const ALL_TYPES = [
   { value: 'تشغيل', label: 'تشغيل' },
@@ -731,12 +731,7 @@ export default function OperationForm({ currentUser, workType = '', onNavigate }
           <form onSubmit={handleSubmit} className="masaha-fields space-y-4">
             <div>
               <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">التاريخ</label>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-3 text-[var(--text-dark)] text-sm outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={date} onChange={setDate} className="w-full" />
               {date !== localDate() && (
                 <p className="text-xs text-[var(--accent-text)] mt-1.5">
                   ⚠️ التاريخ مش النهاردة — لسه محدد آخر تاريخ اخترته قبل كده
@@ -1021,18 +1016,6 @@ export default function OperationForm({ currentUser, workType = '', onNavigate }
                 </div>
               </div>
             )}
-
-            <LiveEntry kind="operation" user={currentUser} draft={{
-              operation_type: operationType, operation_date: date, supplier_id: supplierId, client_id: clientId, equipment_id: operationType === 'سولار' ? fuelEquipmentId : equipmentId,
-              hours: operationType === 'تشغيل' && !isPerMeter ? parseFloat(hours) || 0 : null,
-              hourly_rate_used: operationType === 'تشغيل' && !isPerMeter ? specialHourly || selectedEquipment?.rate || 0 : null,
-              trip_count: operationType === 'تشغيل' && isPerMeter ? parseFloat(tripCount) || 0 : null,
-              cubic_capacity_used: operationType === 'تشغيل' && isPerMeter ? parseFloat(cubicCapacityUsed) || 0 : null,
-              meter_price_used: operationType === 'تشغيل' && isPerMeter ? effectiveMeterPrice : null,
-              fuel_liters: operationType === 'سولار' ? parseFloat(fuelLiters) || 0 : null, fuel_price_used: operationType === 'سولار' ? fuelPrice : null,
-              advance_amount: operationType === 'سلفة' ? parseFloat(advanceAmount) || 0 : null,
-              tax_exempt: suppliers.find((s) => s.value === supplierId)?.tax_exempt || false,
-            }} />
 
             <div className="masaha-form-actions">
             <button

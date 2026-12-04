@@ -6,6 +6,7 @@ import { scopeOperationsQuery, scopeSuppliesQuery } from '../../utils/siteScope'
 import { dashboardRange } from './dashboardMetrics'
 import OwnDataNotice from '../common/OwnDataNotice'
 import './role-dash.css'
+import DateField from '../common/DateField'
 
 /**
  * كل الأدوار تبدأ بآخر أسبوع تسجيل كامل (السبت–جمعة)، وفي اختيار يوم محدد للعرض لوحده.
@@ -151,7 +152,7 @@ export default function TodayDashboard({ currentUser, onNavigate }) {
       <OwnDataNotice currentUser={currentUser} />
       <div className="rd-head">
         <div>
-          <div className="rd-eyebrow">{isToday && <span className="live-dot" aria-hidden="true" />}شركة النموذج للمقاولات / مركز المتابعة · {isFuel ? 'مسؤول السولار' : 'مسؤول التشغيل'}</div>
+          <div className="rd-eyebrow">{isToday && <span className="live-dot" aria-hidden="true" />}الفاتح للمقاولات / مركز المتابعة · {isFuel ? 'مسؤول السولار' : 'مسؤول التشغيل'}</div>
           <h2>{first ? `أهلاً بيك يا ${first}` : 'أهلاً بيك'} — {isFuel ? (preset === 'day' ? 'سولار اليوم' : 'سولار الأسبوع ده') : (preset === 'day' ? 'شغلك النهارده' : 'شغلك الأسبوع ده')}</h2>
           <p>{preset === 'day' ? 'يوم محدد' : 'أسبوع التسجيل والمراجعة'} · {fmtDate(from)}{to !== from && ` ← ${fmtDate(to)}`}</p>
         </div>
@@ -171,7 +172,7 @@ export default function TodayDashboard({ currentUser, onNavigate }) {
         </div>
         <label className="rd-day">
           <span>يوم محدد</span>
-          <input type="date" value={day} max={localDate()} onChange={(e) => { if (e.target.value) { setDay(e.target.value); setPreset('day') } }} />
+          <DateField value={day} max={localDate()} onChange={(v) => { if (v) { setDay(v); setPreset('day') } }} />
         </label>
       </div>
 

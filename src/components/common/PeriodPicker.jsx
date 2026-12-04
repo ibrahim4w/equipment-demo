@@ -1,4 +1,5 @@
 import { PERIOD_PRESETS, presetRange } from '../../utils/datePresets'
+import DateField from './DateField'
 
 /**
  * اختيار الفترة (أزرار جاهزة + من/إلى) — نفس الشكل في كل التقارير.
@@ -26,9 +27,9 @@ export default function PeriodPicker({ preset, from, to, onChange, keys, childre
         </button>
       ))}
       <span className="text-[var(--muted)] text-sm mr-2">أو من</span>
-      <input type="date" value={from} onChange={(e) => onChange({ preset: 'custom', from: e.target.value, to })} className={dateCls} />
+      <DateField value={from} onChange={(v) => onChange({ preset: 'custom', from: v, to })} />
       <span className="text-[var(--muted)] text-sm">إلى</span>
-      <input type="date" value={to} onChange={(e) => onChange({ preset: 'custom', from, to: e.target.value })} className={dateCls} />
+      <DateField value={to} onChange={(v) => onChange({ preset: 'custom', from, to: v })} />
       {children}
     </div>
   )

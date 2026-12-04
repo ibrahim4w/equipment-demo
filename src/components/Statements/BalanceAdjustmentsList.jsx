@@ -8,6 +8,7 @@ import {
   deleteAdjustment,
 } from "../../utils/balances";
 import { localDate, dateInCairo, fmtDate } from "../../utils/dates";
+import DateField from '../common/DateField'
 
 /**
  * شاشة تعديلات الأرصدة — الحقل الاحتياطي.
@@ -212,12 +213,7 @@ export default function BalanceAdjustmentsList() {
                 <span className="block text-sm font-semibold mb-1.5">
                   تاريخ التعديل <span className="text-[var(--muted)] font-normal">(بيتحسب في الفترة اللي فيها التاريخ ده)</span>
                 </span>
-                <input
-                  type="date"
-                  value={effectiveDate}
-                  onChange={(e) => setEffectiveDate(e.target.value)}
-                  className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent)]"
-                />
+                <DateField value={effectiveDate} onChange={setEffectiveDate} className="w-full" />
               </label>
               <label className="block">
                 <span className="block text-sm font-semibold mb-1.5">البيان</span>

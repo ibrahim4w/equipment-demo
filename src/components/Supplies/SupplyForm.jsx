@@ -1,4 +1,3 @@
-import LiveEntry from '../Demo/LiveEntry'
 import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabaseClient'
 import { handleSessionExpired } from '../../utils/authErrors'
@@ -10,6 +9,7 @@ import { usePersistentState } from '../../utils/usePersistentState'
 import AnimatedFormBackground from '../common/AnimatedFormBackground'
 import Attachments from '../common/Attachments'
 import { scopeClientsQuery } from '../../utils/siteScope'
+import DateField from '../common/DateField'
 
 // البند والتكعيب والعميل بيفضلوا زي ما اخترتهم بين توريد والتاني لحد ما تغيّرهم — بس طول ما انت فاتح الصفحة دي:
 // لما تطلع لصفحة تانية أو تعمل خروج أو ترفريش بيتصفّروا، وزرار «تفريغ الحقول» بيصفّرهم في أي وقت.
@@ -175,12 +175,7 @@ export default function SupplyForm({ currentUser }) {
 
             <div>
               <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">التاريخ</label>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-3 text-[var(--text-dark)] text-sm outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={date} onChange={setDate} className="w-full" />
               {date !== localDate() && (
                 <p className="text-xs text-[var(--accent-text)] mt-1.5">
                   ⚠️ التاريخ مش النهاردة — لسه محدد آخر تاريخ اخترته قبل كده
@@ -213,8 +208,6 @@ export default function SupplyForm({ currentUser }) {
                 className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-3 text-[var(--text-dark)] text-sm outline-none focus:border-[var(--accent)]"
               />
             </div>
-
-            <LiveEntry kind="supply" user={currentUser} draft={{ supply_date: date, item_id: itemId, client_id: clientId, trip_count: parseFloat(tripCount) || 0, cubic_capacity: parseFloat(cubicCapacity) || 0 }} />
 
             <button
               type="submit"

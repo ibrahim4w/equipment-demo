@@ -7,6 +7,7 @@ import { useToast } from '../common/Toast'
 import { localDate } from '../../utils/dates'
 import { scopeClientsQuery } from '../../utils/siteScope'
 import Attachments from '../common/Attachments'
+import DateField from '../common/DateField'
 
 /**
  * تعديل توريد (زي تعديل العملية): نفس حقول فورم التسجيل.
@@ -107,12 +108,7 @@ export default function SupplyEdit({ supply, currentUser, onClose, onSaved }) {
 
             <div>
               <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">التاريخ</label>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-3 text-[var(--text-dark)] text-sm outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={date} onChange={setDate} className="w-full" />
             </div>
 
             <SearchableSelect label="العميل" options={clients} value={clientId} onChange={setClientId} placeholder="اختر العميل" />

@@ -12,6 +12,8 @@ import { canEditSupply } from '../../utils/editWindow'
 import { scopeClientsQuery, scopeSuppliesQuery } from '../../utils/siteScope'
 import { useSiteOptions } from '../../utils/useSiteOptions'
 import { usePrintName, periodPart } from '../../utils/printName'
+import { fmtDate } from '../../utils/dates'
+import DateField from '../common/DateField'
 
 export default function SupplyList({ currentUser, initialFilters }) {
   const showToast = useToast()
@@ -242,10 +244,9 @@ export default function SupplyList({ currentUser, initialFilters }) {
 
   return (
     <div className="max-w-[1600px] mx-auto p-6">
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm masaha-list-card">
         <div className="p-6 border-b border-[var(--border)]">
-          <div className="flex flex-wrap gap-4 items-end justify-between mb-4">
-            <h2 className="text-xl font-bold text-[var(--text-dark)]">سجل التوريدات</h2>
+          <div className="masaha-toolbar">
             <div className="flex flex-wrap gap-2">
               {isManager && (
                 <button
@@ -271,7 +272,6 @@ export default function SupplyList({ currentUser, initialFilters }) {
                 طباعة
               </button>
             </div>
-          </div>
 
           <div className="mb-4">
             <input
@@ -286,25 +286,16 @@ export default function SupplyList({ currentUser, initialFilters }) {
           <div className="flex flex-wrap gap-3 items-end mb-4">
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">من تاريخ</label>
-              <input
-                type="date"
-                value={fromDate}
-                onChange={(e) => setFromDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={fromDate} onChange={(v) => setFromDate(v)} ariaLabel="من تاريخ" />
             </div>
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">إلى تاريخ</label>
-              <input
-                type="date"
-                value={toDate}
-                onChange={(e) => setToDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={toDate} onChange={(v) => setToDate(v)} ariaLabel="إلى تاريخ" />
             </div>
           </div>
+          </div>
 
-          <div className="flex flex-wrap gap-3 items-end justify-between mb-4">
+          <div className="masaha-toolbar2">
             <div className="flex flex-wrap gap-3 items-end">
               <div className="min-w-[180px]">
                 <SearchableMultiSelect
@@ -430,7 +421,7 @@ export default function SupplyList({ currentUser, initialFilters }) {
           </div>
         )}
 
-        <div className="print-area overflow-x-auto">
+        <div className="print-area overflow-x-auto masaha-table-wrap">
           <table className="w-full text-sm border-collapse border border-[var(--border)]">
             <thead>
               <tr className="text-[var(--muted)] text-xs">
@@ -473,7 +464,7 @@ export default function SupplyList({ currentUser, initialFilters }) {
                     </td>
                   )}
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{idx + 1}</td>
-                  <td className="px-4 py-3 text-[var(--text-dark)] whitespace-nowrap border border-[var(--border)] text-center">{s.supply_date}</td>
+                  <td className="px-4 py-3 text-[var(--text-dark)] whitespace-nowrap border border-[var(--border)] text-center">{fmtDate(s.supply_date)}</td>
                   <td className="px-4 py-3 text-[var(--text-dark)] font-medium border border-[var(--border)] text-center">{s.supply_items?.name || '—'}</td>
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{s.clients?.name || '—'}</td>
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{s.trip_count}</td>

@@ -1,10 +1,10 @@
-import LiveEntry from '../Demo/LiveEntry'
 import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../../lib/supabaseClient'
 import { useToast } from '../common/Toast'
 import CurrencyField from '../common/CurrencyField'
 import { fmtDate } from '../../utils/dates'
 import { money } from '../../utils/format'
+import DateField from '../common/DateField'
 const jm = (v) => `${money(v)} ج.م`
 
 // الخزنة والبنوك — صفحة للمدير. الأرصدة محسوبة في القاعدة (treasury_summary) من:
@@ -25,35 +25,20 @@ export default function Treasury() {
   const [mvTo, setMvTo] = useState('')
   const [pays, setPays] = useState([])
   const [panel, setPanel] = useState('') // 'account' | 'move' | 'transfer'
-  const [f, setF] = useState({ name: '', kind: 'cash', amount: '', date: today(), direction: 'in', note: '', to: '', code: '' })
+  const [f, setF] = useState({ name: '', kind: 'cash', amount: '', date: today(), direction: 'in', note: '', to: '' })
   const [busy, setBusy] = useState(false)
-  const [acc, setAcc] = useState(null) // خريطة account_id → سطر المطابقة (لو حزمة المحاسبة مركّبة)
-  const [glAccounts, setGlAccounts] = useState([])
-  const [link, setLink] = useState('')
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }))
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.rpc('treasury_summary')
     if (error) { showToast('تعذّر تحميل الأرصدة: ' + error.message, 'error'); setRows([]) } else setRows(data || [])
     setLoading(false)
-    // المطابقة مع دفتر اليومية — لو حزمة المحاسبة مش مركّبة بترجع خطأ وبنخفي العمود بهدوء
-    const [rec, ch] = await Promise.all([
-      supabase.rpc('acc_money_account_balances'),
-      supabase.rpc('acc_chart'),
-    ])
-    if (!rec.error && Array.isArray(rec.data)) {
-      const map = {}
-      rec.data.forEach((r) => { map[r.id] = r })
-      setAcc(map)
-      setGlAccounts((ch.error ? [] : (ch.data || [])).filter((a) => a.is_postable && String(a.code).startsWith('14')))
-    } else setAcc(null)
   }, [showToast])
 
   useEffect(() => { load() }, [load])
 
-  async function openAccount(a, code) {
+  async function openAccount(a) {
     setSelected(a)
-    setLink(code !== undefined ? code : ((acc && acc[a.account_id] && acc[a.account_id].account_code) || ''))
     const [m, p] = await Promise.all([
       supabase.from('money_movements').select('id, movement_date, direction, amount, note, transfer_group').eq('account_id', a.account_id).eq('is_active', true).order('movement_date', { ascending: false }).order('id', { ascending: false }).limit(200),
       supabase.rpc('treasury_payments', { p_account_id: a.account_id }),
@@ -65,24 +50,11 @@ export default function Treasury() {
   async function addAccount() {
     if (!f.name.trim()) return showToast('اكتب اسم الخزنة أو البنك', 'error')
     setBusy(true)
-    const payload = { name: f.name.trim(), kind: f.kind, opening_balance: Number(f.amount || 0), opening_date: f.date }
-    if (acc && f.code) payload.account_code = f.code
-    const { error } = await supabase.from('money_accounts').insert(payload)
+    const { error } = await supabase.from('money_accounts').insert({ name: f.name.trim(), kind: f.kind, opening_balance: Number(f.amount || 0), opening_date: f.date })
     setBusy(false)
     if (error) return showToast('تعذّر الحفظ: ' + error.message, 'error')
     showToast('تمت الإضافة', 'success')
-    setPanel(''); setF((p) => ({ ...p, name: '', amount: '', note: '', code: '' })); load()
-  }
-
-  async function saveLink() {
-    if (!selected) return
-    setBusy(true)
-    const { error } = await supabase.from('money_accounts').update({ account_code: link || null }).eq('id', selected.account_id)
-    setBusy(false)
-    if (error) return showToast('تعذّر ربط الحساب: ' + error.message, 'error')
-    showToast('تم ربط الحساب المحاسبي', 'success')
-    await load()
-    openAccount({ ...selected, account_code: link || null }, link || '')
+    setPanel(''); setF((p) => ({ ...p, name: '', amount: '', note: '' })); load()
   }
 
   async function addMove() {
@@ -122,23 +94,6 @@ export default function Treasury() {
 
   const active = rows.filter((r) => r.is_active)
   const total = active.reduce((s, r) => s + Number(r.balance || 0), 0)
-  const diffCount = acc ? active.filter((a) => acc[a.account_id] && acc[a.account_id].account_code && Number(acc[a.account_id].diff || 0) !== 0).length : 0
-  const unlinked = acc ? active.filter((a) => !acc[a.account_id] || !acc[a.account_id].account_code).length : 0
-
-  const accCell = (a) => {
-    if (!acc) return <span className="text-xs text-[var(--muted)]">—</span>
-    const r = acc[a.account_id]
-    if (!r || !r.account_code) return <span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--bg-light)] text-[var(--muted)] border border-[var(--border)]">غير مربوط</span>
-    const d = Number(r.diff || 0)
-    return (
-      <div className="flex items-center justify-center gap-2">
-        <span className="text-xs font-bold text-[var(--text-dark)]">{r.account_code}</span>
-        {d === 0
-          ? <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">مطابق</span>
-          : <span className="text-[11px] px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200" title={`رصيد الخزنة ${jm(r.book_balance)} · رصيد الدفتر ${jm(r.gl_balance)}`}>فرق {jm(Math.abs(d))}</span>}
-      </div>
-    )
-  }
   const th = 'px-3 py-2 text-xs text-[var(--muted)] font-semibold text-center border-b border-[var(--border)]'
   const td = 'px-3 py-2 text-center text-sm border-b border-[var(--border)]'
 
@@ -153,41 +108,24 @@ export default function Treasury() {
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-3.5"><div className="text-xs text-[var(--muted)] mb-1">إجمالي الأرصدة</div><div className="text-2xl font-extrabold text-[var(--text-dark)]">{jm(total)}</div></div>
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-3.5"><div className="text-xs text-[var(--muted)] mb-1">عدد الخزن والبنوك</div><div className="text-2xl font-extrabold text-[var(--text-dark)]">{active.length}</div></div>
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-3.5"><div className="text-xs text-[var(--muted)] mb-1">دفعات موردين مخصومة</div><div className="text-2xl font-extrabold text-[var(--text-dark)]">{jm(active.reduce((s, r) => s + Number(r.payments_out || 0), 0))}</div></div>
-        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-3.5">
-          <div className="text-xs text-[var(--muted)] mb-1">مطابقة دفتر اليومية</div>
-          {!acc ? <div className="text-sm font-bold text-[var(--muted)]">حزمة المحاسبة غير مركّبة</div> : (
-            <div className={`text-2xl font-extrabold ${diffCount ? 'text-red-600' : 'text-emerald-700'}`}>
-              {diffCount ? `${diffCount} فرق` : 'كلها مطابقة'}
-              {unlinked > 0 && <span className="block text-[11px] font-normal text-[var(--muted)] mt-0.5">{unlinked} خزنة غير مربوطة بحساب</span>}
-            </div>
-          )}
-        </div>
       </div>
 
       <div className="flex gap-2 print:hidden"><button type="button" className={btn} onClick={() => setPanel(panel === 'account' ? '' : 'account')}>+ إضافة خزنة أو بنك</button></div>
 
       {panel === 'account' && (
-        <div className={`bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 ${acc ? 'md:grid-cols-6' : 'md:grid-cols-5'} gap-3 items-end`}>
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
           <div><label className="block text-xs font-semibold mb-1">الاسم</label><input className={inputCls} value={f.name} onChange={(e) => set('name', e.target.value)} placeholder="مثلًا: خزنة المكتب" /></div>
           <div><label className="block text-xs font-semibold mb-1">النوع</label><select className={inputCls} value={f.kind} onChange={(e) => set('kind', e.target.value)}><option value="cash">خزنة</option><option value="bank">بنك</option></select></div>
           <CurrencyField label="الرصيد الافتتاحي" value={f.amount} onChange={(v) => set('amount', v)} />
-          <div><label className="block text-xs font-semibold mb-1">تاريخ الافتتاحي</label><input type="date" className={inputCls} value={f.date} onChange={(e) => set('date', e.target.value)} /></div>
-          {acc && (
-            <div><label className="block text-xs font-semibold mb-1">الحساب المحاسبي</label>
-              <select className={inputCls} value={f.code} onChange={(e) => set('code', e.target.value)}>
-                <option value="">بدون ربط</option>
-                {glAccounts.map((a) => <option key={a.code} value={a.code}>{a.code} — {a.name}</option>)}
-              </select>
-            </div>
-          )}
+          <div><label className="block text-xs font-semibold mb-1">تاريخ الافتتاحي</label><DateField value={f.date} onChange={(v) => set('date', v)} className="w-full" /></div>
           <button type="button" className={btn} disabled={busy} onClick={addAccount}>حفظ</button>
         </div>
       )}
 
       <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl overflow-x-auto">
-        {loading ? <p className="p-6 text-center text-[var(--muted)]">جارٍ التحميل...</p> : active.length === 0 ? <p className="p-6 text-center text-[var(--muted)]">لسه ما فيش خزنة أو بنك. أضف أول واحدة بالرصيد الافتتاحي.</p> : (
+        {loading ? <p className="p-6 text-center text-[var(--muted)]">جارٍ التحميل...</p> : active.length === 0 ? <div className="masaha-empty"><div className="masaha-empty-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M3 11h18"/></svg></div><b>لسه ما فيش خزنة أو بنك</b><p>أضف أول خزنة أو بنك بالرصيد الافتتاحي، وبعدها كل حركة داخل وخارج بتتسجل هنا لوحدها.</p></div> : (
           <table className="w-full">
-            <thead><tr><th className={`${th} text-right`}>الاسم</th><th className={th}>النوع</th><th className={th}>افتتاحي</th><th className={th}>داخل</th><th className={th}>خارج</th><th className={th}>دفعات موردين</th><th className={th}>الرصيد</th>{acc && <th className={th}>الحساب المحاسبي</th>}<th className={th}></th></tr></thead>
+            <thead><tr><th className={`${th} text-right`}>الاسم</th><th className={th}>النوع</th><th className={th}>افتتاحي</th><th className={th}>داخل</th><th className={th}>خارج</th><th className={th}>دفعات موردين</th><th className={th}>الرصيد</th><th className={th}></th></tr></thead>
             <tbody>
               {active.map((a) => (
                 <tr key={a.account_id} className={selected?.account_id === a.account_id ? 'bg-[var(--bg-light)]' : ''}>
@@ -198,11 +136,10 @@ export default function Treasury() {
                   <td className={td}>{jm(a.total_out)}</td>
                   <td className={td}>{jm(a.payments_out)}</td>
                   <td className={`${td} font-extrabold ${Number(a.balance) < 0 ? 'text-red-600' : ''}`}>{jm(a.balance)}</td>
-                  {acc && <td className={td}>{accCell(a)}</td>}
                   <td className={td}><button type="button" className={btn2} onClick={() => openAccount(a)}>تفاصيل</button></td>
                 </tr>
               ))}
-              <tr className="bg-[var(--bg-light)] font-bold"><td className={`${td} text-right`} colSpan={6}>الإجمالي</td><td className={td}>{jm(total)}</td>{acc && <td className={td}></td>}<td className={td}></td></tr>
+              <tr className="bg-[var(--bg-light)] font-bold"><td className={`${td} text-right`} colSpan={6}>الإجمالي</td><td className={td}>{jm(total)}</td><td className={td}></td></tr>
             </tbody>
           </table>
         )}
@@ -227,33 +164,9 @@ export default function Treasury() {
                 <div><label className="block text-xs font-semibold mb-1">تحويل إلى</label><select className={inputCls} value={f.to} onChange={(e) => set('to', e.target.value)}><option value="">اختار</option>{active.filter((a) => a.account_id !== selected.account_id).map((a) => <option key={a.account_id} value={a.account_id}>{a.name}</option>)}</select></div>
               )}
               <div><label className="block text-xs font-semibold mb-1">بيان (اختياري)</label><input className={inputCls} value={f.note} onChange={(e) => set('note', e.target.value)} /></div>
-              <div className="md:col-span-5"><LiveEntry kind={panel === 'transfer' ? 'transfer' : 'money'} user={{ role: 'manager' }} draft={{ account_id: selected.account_id, movement_date: f.date, direction: f.direction, amount: Number(f.amount) || 0, note: f.note, to: f.to }} /></div>
               <button type="button" className={btn} disabled={busy} onClick={panel === 'transfer' ? transfer : addMove}>حفظ</button>
             </div>
           )}
-          {acc && (
-            <div className="bg-[var(--bg-light)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-end gap-3 print:hidden">
-              <div className="min-w-[240px]">
-                <label className="block text-xs font-semibold mb-1">الحساب المحاسبي المرتبط</label>
-                <select className={inputCls} value={link} onChange={(e) => setLink(e.target.value)}>
-                  <option value="">بدون ربط</option>
-                  {glAccounts.map((a) => <option key={a.code} value={a.code}>{a.code} — {a.name}</option>)}
-                </select>
-              </div>
-              <button type="button" className={btn} disabled={busy} onClick={saveLink}>ربط</button>
-              <div className="text-xs text-[var(--muted)] leading-5">
-                {acc[selected.account_id] ? (
-                  <>
-                    رصيد الخزنة {jm(acc[selected.account_id].book_balance)} · رصيد الدفتر {jm(acc[selected.account_id].gl_balance)}
-                    {Number(acc[selected.account_id].diff || 0) === 0
-                      ? <span className="ms-2 text-emerald-700 font-bold">مطابق</span>
-                      : <span className="ms-2 text-red-600 font-bold">فرق {jm(Math.abs(Number(acc[selected.account_id].diff || 0)))}</span>}
-                  </>
-                ) : 'مفيش بيانات مطابقة للحساب ده.'}
-              </div>
-            </div>
-          )}
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div>
               <h4 className="text-sm font-bold mb-2">حركات الخزنة</h4>

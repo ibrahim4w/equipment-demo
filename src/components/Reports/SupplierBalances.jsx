@@ -7,6 +7,7 @@ import { exportReportXlsx } from '../../utils/exportReportXlsx'
 import { usePersistentState } from '../../utils/usePersistentState'
 import { usePrintName, periodPart, buildFileName } from '../../utils/printName'
 import { useHiddenSuppliers, HiddenSuppliersCard, HideButton } from '../../utils/hiddenSuppliers.jsx'
+import DateField from '../common/DateField'
 
 /**
  * أرصدة الموردين — شاشة لوحدها وبسيطة (للمدير): كام لكل مورد عندنا لحد التاريخ اللي تختاره.
@@ -116,7 +117,7 @@ export default function SupplierBalances() {
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
             <span className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">لحد تاريخ</span>
-            <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm outline-none focus:border-[var(--accent)]" />
+            <DateField value={toDate} onChange={(v) => setToDate(v)} ariaLabel="إلى تاريخ" />
           </label>
           <label className="block flex-1 min-w-[180px]">
             <span className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">بحث</span>
@@ -131,7 +132,7 @@ export default function SupplierBalances() {
         {showDetails && (
           <label className="flex items-center gap-2 text-sm text-[var(--text-dark)]">
             <span className="font-semibold">الحركة من تاريخ</span>
-            <input type="date" value={fromDate} max={toDate} onChange={(e) => setFromDate(e.target.value)} className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-1.5 text-sm" />
+            <DateField value={fromDate} onChange={(v) => setFromDate(v)} ariaLabel="من تاريخ" />
             <span className="text-[var(--muted)] text-xs">(لحد التاريخ فوق)</span>
           </label>
         )}
