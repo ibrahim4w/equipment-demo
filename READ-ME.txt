@@ -1,0 +1,5 @@
+Steps (Windows):
+1) Stop the old server (Ctrl+C).
+2) Extract this zip over E:\ so that folder equipment-demo is replaced (choose Replace). Keep node_modules and .git as they are.
+3) In E:\equipment-demo run:  npm install   then   npm run dev
+4) Open the link printed by the program (http://localhost:3000/) or http://localhost:3000/demo/#/apps. Both show the new look.

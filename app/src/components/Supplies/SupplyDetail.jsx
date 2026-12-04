@@ -21,10 +21,10 @@ export default function SupplyDetail({ supply, currentUser, onClose, onEdit }) {
     { label: 'العميل', value: supply.clients ? `${supply.clients.name} (${supply.clients.code})` : '—' },
     { label: 'عدد النقلات', value: supply.trip_count ?? '—' },
     { label: 'تكعيب النقلة (م³)', value: supply.cubic_capacity ?? '—' },
-    { label: 'إجمالي الأمتار', value: supply.total_meters != null ? Number(supply.total_meters).toLocaleString() : '—' },
+    { label: 'إجمالي الأمتار', value: supply.total_meters != null ? Number(supply.total_meters).toLocaleString('en-US') : '—' },
     { label: 'ملاحظات', value: supply.notes || '—' },
     ...(supply.updated_at
-      ? [{ label: 'آخر تعديل', value: new Date(supply.updated_at).toLocaleString('ar-EG') }]
+      ? [{ label: 'آخر تعديل', value: new Date(supply.updated_at).toLocaleString('ar-EG-u-nu-latn') }]
       : []),
   ]
 

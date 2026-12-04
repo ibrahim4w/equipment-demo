@@ -456,10 +456,10 @@ export default function OperationsList({ currentUser, initialFilters }) {
       return op.hours != null ? `${op.hours} ساعة/نقلة` : "—";
     }
     if (op.operation_type === "سولار") {
-      return op.fuel_liters != null ? Number(op.fuel_liters).toLocaleString("ar-EG") + " لتر" : "—";
+      return op.fuel_liters != null ? Number(op.fuel_liters).toLocaleString("en-US") + " لتر" : "—";
     }
     if (op.operation_type === "سلفة") {
-      return isManager && op.advance_amount != null ? Number(op.advance_amount).toLocaleString("ar-EG") + " جنيه" : "—";
+      return isManager && op.advance_amount != null ? Number(op.advance_amount).toLocaleString("en-US") + " جنيه" : "—";
     }
     return "—";
   }
@@ -784,7 +784,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
                 onClick={() => setSelectedIds(new Set(visibleOperations.map((o) => o.id)))}
                 className="mr-3 text-xs px-3 py-1 rounded-full bg-[var(--surface)] border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100"
               >
-                تحديد كل المحذوفات ({visibleOperations.length.toLocaleString("ar-EG")})
+                تحديد كل المحذوفات ({visibleOperations.length.toLocaleString("en-US")})
               </button>
             )}
           </div>
@@ -1035,8 +1035,8 @@ export default function OperationsList({ currentUser, initialFilters }) {
                 {fmtDate(wk.from)} ← {fmtDate(wk.to)}
               </div>
               <div className="text-xs text-[var(--muted)] mt-0.5">
-                {weekOffset === 0 ? "الأسبوع الحالي" : weekOffset === 1 ? "الأسبوع اللي فات" : weekOffset === 2 ? "قبل أسبوعين" : `قبل ${weekOffset.toLocaleString("ar-EG")} ${weekOffset <= 10 ? "أسابيع" : "أسبوعًا"}`}
-                {!loading && ` · ${visibleOperations.length.toLocaleString("ar-EG")} عملية`}
+                {weekOffset === 0 ? "الأسبوع الحالي" : weekOffset === 1 ? "الأسبوع اللي فات" : weekOffset === 2 ? "قبل أسبوعين" : `قبل ${weekOffset.toLocaleString("en-US")} ${weekOffset <= 10 ? "أسابيع" : "أسبوعًا"}`}
+                {!loading && ` · ${visibleOperations.length.toLocaleString("en-US")} عملية`}
               </div>
             </div>
             <button
@@ -1052,7 +1052,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
           !loading && visibleOperations.length > shownCount && (
             <div className="flex items-center justify-center gap-3 py-4">
               <span className="text-sm text-[var(--muted)]">
-                معروض {shownCount.toLocaleString("ar-EG")} من {visibleOperations.length.toLocaleString("ar-EG")}
+                معروض {shownCount.toLocaleString("en-US")} من {visibleOperations.length.toLocaleString("en-US")}
               </span>
               <button
                 onClick={() => setShownCount((n) => n + PAGE_SIZE)}
@@ -1066,7 +1066,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
       </div>
 
       {purgeOpen && (
-        <PurgeConfirm title={`حذف نهائي لـ ${selectedIds.size.toLocaleString("ar-EG")} عملية`} busy={purging} onConfirm={handlePurge} onClose={() => setPurgeOpen(false)}>
+        <PurgeConfirm title={`حذف نهائي لـ ${selectedIds.size.toLocaleString("en-US")} عملية`} busy={purging} onConfirm={handlePurge} onClose={() => setPurgeOpen(false)}>
           <p>العمليات دي هتتمسح من السيستم تمامًا، كأنها عمر ما اتسجّلت.</p>
           <p>هيتمسح معاها: مرفقاتها (الصور والملفات) وسجل تعديلاتها.</p>
           <p>هيفضل سطر واحد في سجل الحذف النهائي فيه العدد وإنت ومتى، من غير أي تفاصيل.</p>

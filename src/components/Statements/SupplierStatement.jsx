@@ -173,7 +173,7 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
       {eqHours.map((e) => (
         <div key={e.id} className="flex justify-between gap-2 text-xs">
           <span className="text-[var(--muted)]">{e.name}</span>
-          <b className="text-[var(--text-dark)]">{Number(e.hours).toLocaleString()}</b>
+          <b className="text-[var(--text-dark)]">{Number(e.hours).toLocaleString('en-US')}</b>
         </div>
       ))}
     </div>
@@ -454,7 +454,7 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
                     {deductLater && laterPayments.length > 0 && (
                       <>
                         <div className="print:hidden bg-[var(--surface)] border border-[var(--border)] rounded-md p-3">
-                          <div className="text-[var(--muted)] text-xs mb-1">دفعات اتسجّلت بعد الفترة ({laterPayments.length.toLocaleString()})</div>
+                          <div className="text-[var(--muted)] text-xs mb-1">دفعات اتسجّلت بعد الفترة ({laterPayments.length.toLocaleString('en-US')})</div>
                           <div className="font-bold text-lg masaha-num text-red-600">{money(laterTotal)}</div>
                         </div>
                         <div className="print:hidden bg-[var(--surface)] border-2 border-[var(--accent)] rounded-md p-3">
@@ -544,12 +544,12 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
                         </td>
                         {hasMeterOps && (
                           <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">
-                            {isMeterOp(op) ? Number(op.cubic_capacity_used ?? 0).toLocaleString() : '—'}
+                            {isMeterOp(op) ? Number(op.cubic_capacity_used ?? 0).toLocaleString('en-US') : '—'}
                           </td>
                         )}
                         {hasMeterOps && (
                           <td className="px-4 py-3 text-[var(--text-dark)] font-semibold border border-[var(--border)] text-center">
-                            {isMeterOp(op) ? metersOf(op).toLocaleString() : '—'}
+                            {isMeterOp(op) ? metersOf(op).toLocaleString('en-US') : '—'}
                           </td>
                         )}
                         {hasRoutes && (
@@ -661,7 +661,7 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
                       {retroRows.map((r) => (
                         <tr key={`${r.label}|${r.before}|${r.cur}|${r.unit}`}>
                           <td className="text-center px-4 py-2 border-b border-[var(--border)]">فرق سعر {r.label}</td>
-                          <td className="text-center px-4 py-2 border-b border-[var(--border)] whitespace-nowrap">{Number(r.qty).toLocaleString()} {r.unit}</td>
+                          <td className="text-center px-4 py-2 border-b border-[var(--border)] whitespace-nowrap">{Number(r.qty).toLocaleString('en-US')} {r.unit}</td>
                           <td className="text-center px-4 py-2 border-b border-[var(--border)] whitespace-nowrap">{fmtRate(r.before)} ← {fmtRate(r.cur)}</td>
                           <td className={`text-center px-4 py-2 border-b border-[var(--border)] font-bold ${r.gross < 0 ? 'text-red-600' : 'text-green-600'}`}>
                             {money(r.gross)}
@@ -698,7 +698,7 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
                     ].map(([label, value, extra]) => (
                       <div key={label} className="bg-[var(--surface)] border border-[var(--border)] rounded-md p-3 shadow-sm">
                         <div className="text-[var(--muted)] text-xs mb-1">{label}</div>
-                        <div className="text-[var(--text-dark)] font-bold text-lg">{typeof value === 'number' ? Number(value).toLocaleString() : value}</div>
+                        <div className="text-[var(--text-dark)] font-bold text-lg">{typeof value === 'number' ? Number(value).toLocaleString('en-US') : value}</div>
                         {extra}
                       </div>
                     ))}

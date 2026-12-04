@@ -6,13 +6,27 @@
     <meta name="theme-color" content="#0B1E3D" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>شركة النموذج للمقاولات — نسخة تجريبية</title>
-    <script type="module" crossorigin src="./assets/index-Ck5-aY09.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cyi_6k6j.css">
+    <script type="module" crossorigin src="./assets/index-Dok1EJf-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvzFWz1m.css">
   </head>
   <body>
     <div id="root"></div>
   
-  <style>@media print{#demo-bar{display:none!important}}</style>
+  <script>
+    (function(){
+      var errs=[];
+      function show(){
+        var r=document.getElementById('root'); if(r&&r.innerText.trim().length>20) return;
+        var d=document.getElementById('boot-err'); if(!d){d=document.createElement('div');d.id='boot-err';d.setAttribute('dir','rtl');d.style.cssText='position:fixed;inset:0 0 70px 0;z-index:99990;background:#fff;color:#0F1B33;padding:28px;font:15px/1.9 sans-serif;overflow:auto';document.body.appendChild(d)}
+        d.innerHTML='<h2 style="margin:0 0 10px">الصفحة ما اشتغلتش</h2><p>ده خطأ في تشغيل الديمو على الجهاز ده. ابعت صورة من الشاشة دي.</p><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#F4F6FA;padding:12px;border-radius:8px;font-size:13px"></pre><button style="height:38px;padding:0 16px;border-radius:8px;border:0;background:#0B1E3D;color:#fff;font-size:14px;cursor:pointer" onclick="try{localStorage.clear();sessionStorage.clear()}catch(e){}location.href=location.pathname">مسح بيانات المتصفح للصفحة دي وإعادة التحميل</button>';
+        d.querySelector('pre').textContent=(errs.join('\n---\n')||'مفيش رسالة خطأ. الأرجح إن الديمو متفتح من سيرفر غلط (مثلًا serve على فولدر المشروع بدل npm run dev). شغّله بالأمر: npm run dev وافتح العنوان اللي بيظهر. لو لسه: افتح Console (F12) وابعت اللي مكتوب بالأحمر.')+'\n\n'+navigator.userAgent;
+      }
+      window.addEventListener('error',function(e){var t=e.target||{};errs.push(e.message?(e.message+(e.filename?' @ '+e.filename+':'+e.lineno:'')):('تحميل ملف فشل: '+(t.src||t.href||'')));setTimeout(show,300)},true);
+      window.addEventListener('unhandledrejection',function(e){errs.push('promise: '+(e.reason&&e.reason.stack||e.reason));setTimeout(show,300)});
+      window.addEventListener('load',function(){setTimeout(show,4000)});
+    })();
+  </script>
+  <style>@media print{#demo-bar{display:none!important}}body{padding-bottom:64px}</style>
   <div id="demo-bar" dir="rtl" style="position:fixed;bottom:14px;left:14px;z-index:99999;display:flex;gap:10px;align-items:center;background:#0B1E3D;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;font-family:inherit;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.28)">
     <span style="opacity:.85">نسخة تجريبية — بيانات وهمية</span>
     <select id="demo-role" style="background:#16305A;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 8px;font-size:12px">
@@ -20,11 +34,18 @@
       <option value="operations">مسؤول التشغيل</option>
       <option value="fuel">مسؤول السولار</option>
     </select>
+    <select id="demo-mode" title="طريقة التسجيل" style="background:#16305A;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 8px;font-size:12px">
+      <option value="entries">التسجيل بقيد محاسبي (الجديد)</option>
+      <option value="old">التسجيل القديم (بدون قيود)</option>
+    </select>
   </div>
   <script>
     (function(){
       var sel=document.getElementById('demo-role');
       try{sel.value=localStorage.getItem('demoRole')||'manager'}catch(e){}
+      var md=document.getElementById('demo-mode');
+      try{md.value=localStorage.getItem('demoMode')==='old'?'old':'entries'}catch(e){}
+      md.addEventListener('change',function(){try{localStorage.setItem('demoMode',md.value)}catch(e){};location.reload()});
       sel.addEventListener('change',function(){try{localStorage.setItem('demoRole',sel.value)}catch(e){};location.reload()});
     })();
   </script>

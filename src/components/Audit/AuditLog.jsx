@@ -123,7 +123,7 @@ export default function AuditLog() {
     if (field === 'default_haul_route_id') return extraNames.routes.get(String(value)) || `#${value}`
     if (field === 'opening_balance' || field === 'hourly_rate' || field === 'meter_rate' || field === 'rate') {
       const n = Number(value)
-      return Number.isFinite(n) ? n.toLocaleString() : value
+      return Number.isFinite(n) ? n.toLocaleString('en-US') : value
     }
     return String(value)
   }
@@ -269,7 +269,7 @@ export default function AuditLog() {
                   </div>
                   <span className="text-xs text-[var(--muted)] flex items-center gap-3">
                     {log.changed_by ? `${names.users.get(String(log.changed_by)) || 'مستخدم'} — ` : ''}
-                    {new Date(log.changed_at).toLocaleString('ar-EG')}
+                    {new Date(log.changed_at).toLocaleString('ar-EG-u-nu-latn')}
                     <button
                       onClick={() => deleteLog(log.id)}
                       className="text-[var(--muted)] hover:text-red-500 hover:underline text-xs"
@@ -332,7 +332,7 @@ export default function AuditLog() {
               </div>
               <span className="text-xs text-[var(--muted)]">
                 {m.changed_by ? `${names.users.get(String(m.changed_by)) || 'مستخدم'} — ` : ''}
-                {new Date(m.changed_at).toLocaleString('ar-EG')}
+                {new Date(m.changed_at).toLocaleString('ar-EG-u-nu-latn')}
               </span>
             </div>
           ))}

@@ -62,11 +62,11 @@ function timeAgo(iso) {
   const diff = Math.max(0, Date.now() - new Date(iso).getTime())
   const min = Math.floor(diff / 60000)
   if (min < 1) return 'دلوقتي'
-  if (min < 60) return `من ${min.toLocaleString('ar-EG')} دقيقة`
+  if (min < 60) return `من ${min.toLocaleString('en-US')} دقيقة`
   const hrs = Math.floor(min / 60)
-  if (hrs < 24) return `من ${hrs.toLocaleString('ar-EG')} ساعة`
+  if (hrs < 24) return `من ${hrs.toLocaleString('en-US')} ساعة`
   const d = new Date(iso)
-  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })
+  return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' })
 }
 
 export default function NotificationBell({ currentUser, onNavigate }) {
@@ -133,7 +133,7 @@ export default function NotificationBell({ currentUser, onNavigate }) {
       const fresh = rows.filter((r) => !knownKeys.current.has(`${r.id}:${r.created_at}`))
       if (fresh.length > 0 && soundOnRef.current) playChime(fresh.some((r) => r.severity === 'warn'))
       if (fresh.length === 1) showToast(fresh[0].title, fresh[0].severity === 'warn' ? 'error' : 'success')
-      else if (fresh.length > 1) showToast(`وصلك ${fresh.length.toLocaleString('ar-EG')} تنبيهات جديدة`, 'success')
+      else if (fresh.length > 1) showToast(`وصلك ${fresh.length.toLocaleString('en-US')} تنبيهات جديدة`, 'success')
     }
     knownKeys.current = keys
   }, [me, showToast])
@@ -224,7 +224,7 @@ export default function NotificationBell({ currentUser, onNavigate }) {
         </svg>
         {unreadCount > 0 && (
           <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--accent)] text-[var(--on-accent)] text-[12px] font-extrabold flex items-center justify-center">
-            {unreadCount > 99 ? '99+' : unreadCount.toLocaleString('ar-EG')}
+            {unreadCount > 99 ? '99+' : unreadCount.toLocaleString('en-US')}
           </span>
         )}
       </button>
@@ -277,7 +277,7 @@ export default function NotificationBell({ currentUser, onNavigate }) {
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-bold text-[var(--text-dark)]">
                             {n.title}
-                            {n.cnt > 1 && <span className="text-[var(--accent-text)]"> ×{n.cnt.toLocaleString('ar-EG')}</span>}
+                            {n.cnt > 1 && <span className="text-[var(--accent-text)]"> ×{n.cnt.toLocaleString('en-US')}</span>}
                           </p>
                           {n.body && <p className="text-xs text-[var(--muted)] mt-1 whitespace-pre-line break-words">{n.body}</p>}
                           <p className="text-[13px] text-[var(--muted)] mt-1.5">

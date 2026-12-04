@@ -230,7 +230,7 @@ export default function GlobalSearch({ onSelectView, onNavigate, currentUser, pa
           title:
             o.notes ||
             (isManager
-              ? `${o.operation_type} — ${Number(o.net_amount ?? 0).toLocaleString("ar-EG")} جنيه`
+              ? `${o.operation_type} — ${Number(o.net_amount ?? 0).toLocaleString("en-US")} جنيه`
               : `${o.operation_type} — ${o.operation_date}`),
           subtitle: `${o.operation_type} — ${o.operation_date} — ${o.clients?.name || o.suppliers?.name || o.equipment?.type || ""}`,
           places: [

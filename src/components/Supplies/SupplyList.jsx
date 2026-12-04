@@ -372,7 +372,7 @@ export default function SupplyList({ currentUser, initialFilters }) {
                 onClick={() => setSelectedIds(new Set(visibleSupplies.map((x) => x.id)))}
                 className="mr-3 text-xs px-3 py-1 rounded-full bg-[var(--surface)] border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100"
               >
-                تحديد كل المحذوفات ({visibleSupplies.length.toLocaleString('ar-EG')})
+                تحديد كل المحذوفات ({visibleSupplies.length.toLocaleString('en-US')})
               </button>
             )}
           </div>
@@ -478,7 +478,7 @@ export default function SupplyList({ currentUser, initialFilters }) {
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{s.clients?.name || '—'}</td>
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{s.trip_count}</td>
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{s.cubic_capacity}</td>
-                  <td className="px-4 py-3 text-[var(--text-dark)] font-bold border border-[var(--border)] text-center">{s.total_meters?.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-[var(--text-dark)] font-bold border border-[var(--border)] text-center">{s.total_meters?.toLocaleString('en-US')}</td>
                   <td className="px-4 py-3 text-[var(--muted)] border border-[var(--border)] text-center">{s.notes || '—'}</td>
                   <td
                     className="px-3 py-3 border border-[var(--border)] text-center whitespace-nowrap print:hidden"
@@ -516,7 +516,7 @@ export default function SupplyList({ currentUser, initialFilters }) {
       </div>
 
       {purgeOpen && (
-        <PurgeConfirm title={`حذف نهائي لـ ${selectedIds.size.toLocaleString('ar-EG')} توريد`} busy={purging} onConfirm={handlePurge} onClose={() => setPurgeOpen(false)}>
+        <PurgeConfirm title={`حذف نهائي لـ ${selectedIds.size.toLocaleString('en-US')} توريد`} busy={purging} onConfirm={handlePurge} onClose={() => setPurgeOpen(false)}>
           <p>التوريدات دي هتتمسح من السيستم تمامًا، كأنها عمر ما اتسجّلت.</p>
           <p>هيتمسح معاها: مرفقاتها (الصور والملفات) وسجل تعديلاتها.</p>
           <p>هيفضل سطر واحد في سجل الحذف النهائي فيه العدد وإنت ومتى، من غير أي تفاصيل.</p>

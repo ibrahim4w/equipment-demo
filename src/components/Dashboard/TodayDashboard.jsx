@@ -205,7 +205,7 @@ export default function TodayDashboard({ currentUser, onNavigate }) {
                     </section>
                   )}
                   <section className="rd-panel">
-                    <h3>أعلى ٥ موردين</h3>
+                    <h3>أعلى 5 موردين</h3>
                     <p className="rd-psub">{showHours && !showWater ? 'حسب ساعات التشغيل' : 'حسب حجم الشغل في الفترة'}</p>
                     <div className="rd-plain">
                       {bySupplier.slice(0, 5).map((s, i) => (

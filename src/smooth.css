@@ -10,8 +10,6 @@
 .stat-card{animation:sm-in .16s ease-out backwards!important;animation-delay:0s!important;transition:transform .14s ease-out,border-color .14s ease-out}
 .stat-card:hover{transform:translate3d(0,-2px,0);box-shadow:var(--card-shadow)}
 /* الهوفر: transform بس + لون الحدود. من غير تحريك ظلال ولا ثقل */
-.apps-card{transition:transform .14s ease-out,border-color .14s ease-out;will-change:transform}
-.apps-card:hover{transform:translate3d(0,-2px,0);box-shadow:0 2px 10px rgba(58,85,217,.08)}
 .mod-tile{transition:transform .14s ease-out,border-color .14s ease-out}
 .mod-tile:hover,.mod-tile:focus-visible{box-shadow:none}
 .erp-root .erp-workspace :where(.rounded-2xl,.rounded-xl){transition:none}
@@ -24,3 +22,57 @@
 .app-aside{transition-duration:.2s}
 .le-card{animation:sm-in .14s ease-out backwards}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* سكرول: من غير smooth-scroll على الصفحة كلها، وشرايط ثابتة بطبقة لوحدها عشان ما يتعاد رسمها مع السكرول */
+html, .masaha-subnav, .masaha-modules, .erp-root .overflow-x-auto { scroll-behavior: auto !important; }
+.erp-top, .masaha-topbar, .masaha-subnav { transform: translateZ(0); }
+.erp-root .erp-workspace table tbody tr, .erp-root .erp-workspace tr { transition: none !important; }
+.erp-root .erp-workspace tbody tr:hover { transition: none; }
+#demo-bar { will-change: transform; }
+
+/* ===== v8 — حركة هادئة على الأزرار واللينكات وفتح الليستات (طلب إبراهيم ٣ ديسمبر) =====
+   بنستخدم خاصيتي translate و scale المستقلتين (مش transform) عشان ما نكسرش
+   تمركز عناصر Tailwind اللي معمولة بـ transform زي أزرار الإغلاق والمسح. */
+button:not(:disabled), a, summary, [role="button"],
+.erp-root .erp-workspace button:not(:disabled), .erp-root .erp-workspace a, .erp-root .erp-workspace summary,
+.masaha-root .erp-workspace button:not(:disabled), .masaha-root .erp-workspace a,
+.masaha-topbar button:not(:disabled), .masaha-subnav button:not(:disabled), .masaha-modules button:not(:disabled) {
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease, translate .12s ease, scale .12s ease;
+}
+/* الأزرار: رفعة خفيفة جدًا عند الهوفر + ضغطة صغيرة عند الضغط */
+button:not(:disabled):hover { translate: 0 -1px; }
+button:not(:disabled):active { translate: 0 0; scale: .98; }
+a:hover { translate: 0 -1px; }
+/* استثناءات: عناصر ليها شكل خاص أو اتثبتت قبل كده */
+.masaha-typecard, .masaha-typecard:hover, .masaha-typecard:active { translate: none !important; scale: none !important; }
+.masaha-summary, .masaha-summary:hover, .masaha-summary:active { translate: none !important; scale: none !important; }
+.erp-root .erp-workspace .masaha-modules>button:active, .masaha-subnav>button:active { scale: none; translate: 0 0; }
+
+/* فتح الليستات: الصفوف تدخل ورا بعض بحركة خفيفة ومنظمة */
+@keyframes sm-row { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+.erp-root tbody tr, .masaha-root tbody tr, .demo-root tbody tr { animation: sm-row .18s ease-out backwards; }
+tbody tr:nth-child(2) { animation-delay: 18ms; } tbody tr:nth-child(3) { animation-delay: 36ms; }
+tbody tr:nth-child(4) { animation-delay: 54ms; } tbody tr:nth-child(5) { animation-delay: 72ms; }
+tbody tr:nth-child(6) { animation-delay: 90ms; } tbody tr:nth-child(7) { animation-delay: 108ms; }
+tbody tr:nth-child(8) { animation-delay: 126ms; } tbody tr:nth-child(9) { animation-delay: 144ms; }
+tbody tr:nth-child(10) { animation-delay: 162ms; } tbody tr:nth-child(11) { animation-delay: 180ms; }
+tbody tr:nth-child(n+12) { animation-delay: 198ms; }
+@media print { tbody tr { animation: none !important; } }
+
+/* المودالات: خلفية تفتح بهدوء + اللوحة تطلع بحركة قصيرة */
+@keyframes sm-overlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sm-modal { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.98); } to { opacity: 1; transform: none; } }
+.fixed.inset-0[class*="bg-black"] { animation: sm-overlay .15s ease-out backwards; }
+.fixed.inset-0[class*="bg-black"] > div { animation: sm-modal .17s cubic-bezier(.22,.8,.3,1) backwards; }
+
+/* عناصر details المفتوحة: المحتوى يظهر بفيد خفيف */
+details[open] > *:not(summary) { animation: sm-in .15s ease-out backwards; }
+
+/* كروت صفحة التطبيقات في الديمو: دخول متدرج (الهوفر عندها أصلًا) */
+.apps-card, .apps-card:hover, .apps-card:active { translate: none !important; scale: none !important; }
+.apps-card { animation: sm-in .2s ease-out backwards; }
+.apps-cards > *:nth-child(2) { animation-delay: 30ms; } .apps-cards > *:nth-child(3) { animation-delay: 60ms; }
+.apps-cards > *:nth-child(4) { animation-delay: 90ms; } .apps-cards > *:nth-child(5) { animation-delay: 120ms; }
+.apps-cards > *:nth-child(6) { animation-delay: 150ms; } .apps-cards > *:nth-child(7) { animation-delay: 180ms; }
+.apps-cards > *:nth-child(8) { animation-delay: 210ms; } .apps-cards > *:nth-child(9) { animation-delay: 240ms; }
+.apps-cards > *:nth-child(10) { animation-delay: 270ms; } .apps-cards > *:nth-child(11) { animation-delay: 300ms; }
+.apps-cards > *:nth-child(n+12) { animation-delay: 330ms; }

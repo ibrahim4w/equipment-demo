@@ -14,7 +14,7 @@
 
   /* خط أكبر: الحد الأدنى 13px، والنص الأساسي 14.5px */
   .erp-root { font-size:14.5px; }
-  .erp-root .text-xs, .erp-root [class*="text-[10px]"], .erp-root [class*="text-[11px]"], .erp-root [class*="text-[12px]"] { font-size:13px !important; line-height:1.55 !important; }
+  .erp-root .text-xs, .erp-root [class*="text-[10px]"], .erp-root [class*="text-[11px]"], .erp-root [class*="text-[12px]"], .erp-root [class*="text-[11.5px]"], .erp-root [class*="text-[10.5px]"], .erp-root [class*="text-[9px]"] { font-size:13px !important; line-height:1.55 !important; }
   .erp-root [class*="text-[13px]"], .erp-root .text-sm { font-size:14.5px !important; }
   .erp-root .text-base { font-size:16px; }
   .erp-root .erp-workspace table:not(.xs-table):not(.print-area *) { font-size:14px; }
@@ -41,16 +41,11 @@
   .masaha-search input, .ops-searchbar > input { font-size:14px !important; }
 
   /* الكروت: حدود وظل أوضح، من غير ما تبقى تقيلة */
-  .erp-root .erp-workspace :where(.rounded-2xl,.rounded-xl), .stat-card, .apps-card, .guide-card, .masaha-summary { border-color:var(--border); box-shadow:var(--card-shadow); }
-  .apps-card { border-color:var(--border-strong); }
-  .apps-card:hover { border-color:var(--primary) !important; }
+  .erp-root .erp-workspace :where(.rounded-2xl,.rounded-xl), .stat-card, .guide-card, .masaha-summary { border-color:var(--border); box-shadow:var(--card-shadow); }
   .apps-head h1 { font-size:30px; }
   .apps-head p { font-size:16px; color:var(--muted); }
   .apps-tx b { font-size:17.5px; color:var(--text-dark); }
   .apps-tx small { font-size:14px; color:var(--muted); }
-  .apps-tx em { font-size:13px; opacity:1; color:var(--muted); }
-  .apps-ic { width:50px; height:50px; filter:saturate(1.35); }
-  .apps-ic .masaha-icon { width:24px; height:24px; }
 
   /* أزرار وحالات بلون أقوى */
   .erp-root .erp-workspace .masaha-primary, .guide-btn.on { background:var(--primary); color:#fff; }
@@ -66,4 +61,54 @@
   .le-note p { font-size:14.5px; }
   #demo-bar { font-size:14px !important; }
   #demo-bar select { font-size:14px !important; height:36px !important; }
+}
+
+/* ===== شريط الأقسام على الشاشات الضيقة (تكبير 125%): ما يتقصّش اسم القسم ===== */
+@media screen and (max-width:1250px){
+  .masaha-modules{gap:11px !important}
+  .masaha-modules > button{font-size:14px !important}
+  .masaha-more > button{font-size:14px !important;color:var(--text-dark) !important}
+  .masaha-modules > button{flex:none;white-space:nowrap}
+  .masaha-utilities .masaha-search,.masaha-utilities .masaha-search > *,.masaha-utilities .masaha-search input{max-width:185px !important}
+}
+@media screen{
+  .masaha-more > button{font-size:14px !important;color:var(--text-dark)}
+  /* الأزرار المقفولة (disabled) تفضل مقروءة، مش باهتة */
+  .erp-root .erp-workspace button:disabled,.erp-root .erp-workspace button[disabled]{opacity:.62 !important;color:var(--text-dark) !important;border-color:var(--border-strong) !important;cursor:not-allowed}
+  .erp-root .erp-workspace .masaha-primary:disabled{color:#fff !important}
+}
+@media screen{ .de-panel small, .le-live, .guide button, .guide-card button { font-size:13px !important } }
+
+/* ===== الوضع الداكن: ألوان النص على الأزرار والتبويبات النشطة ===== */
+@media screen{
+  html[data-theme=dark] .masaha-subnav > button.is-active, html[data-theme=dark] .masaha-subnav > button[aria-current]{color:var(--link) !important}
+  html[data-theme=dark] .erp-root .erp-workspace .masaha-primary, html[data-theme=dark] .erp-root .erp-workspace button[type=submit]{background:var(--primary);color:var(--on-accent) !important}
+  html[data-theme=dark] .masaha-typecard.is-on, html[data-theme=dark] .masaha-typecard.is-on *{color:var(--on-accent) !important}
+  html[data-theme=dark] .erp-root .erp-workspace button:disabled{color:var(--text-dark) !important}
+}
+@media screen{
+  html[data-theme=dark] .erp-root .erp-workspace .masaha-primary, html[data-theme=dark] .erp-root .erp-workspace button[type=submit], html[data-theme=dark] .masaha-typecard.is-on{background:#8CA2F2 !important;border-color:#8CA2F2 !important;color:#0C1730 !important}
+  html[data-theme=dark] .masaha-typecard.is-on *{color:#0C1730 !important}
+  html[data-theme=dark] .erp-root .erp-workspace .masaha-primary:disabled, html[data-theme=dark] .erp-root .erp-workspace button[type=submit]:disabled{opacity:.6 !important}
+}
+@media screen{
+  .masaha-login-copy p{font-size:14px !important}
+  .masaha-login-content .ls-card>p{font-size:14px !important}
+  .masaha-login-content .ls-label{font-size:13.5px !important}
+  .masaha-login-content .ls-btn{font-size:16px !important;font-weight:700 !important}
+  .masaha-login-credit{font-size:13px !important}
+  html[data-theme=dark] .masaha-login-copy p, html[data-theme=dark] .masaha-login-content .ls-card>p{color:var(--text-dark) !important;opacity:.85}
+}
+@media screen{
+  html[data-theme=dark] .apps-head h1{color:var(--text-dark) !important}
+  html[data-theme=dark] .apps-head p{color:var(--muted) !important}
+  html[data-theme=dark] .apps-card{background:var(--surface) !important;border-color:var(--border) !important;box-shadow:var(--card-shadow) !important}
+  html[data-theme=dark] .apps-card:hover{border-color:var(--accent) !important}
+  html[data-theme=dark] .apps-tx b{color:var(--text-dark) !important}
+  html[data-theme=dark] .apps-tx small{color:var(--muted) !important}
+  html[data-theme=dark] .apps-tx em{background:color-mix(in srgb,var(--accent) 22%,var(--surface)) !important;color:var(--text-dark) !important}
+  html[data-theme=dark] .apps-recent{background:var(--surface) !important;border-color:var(--border) !important}
+  html[data-theme=dark] .apps-recent>span{color:var(--text-dark) !important}
+  html[data-theme=dark] .apps-chip{background:var(--bg-light) !important;border-color:var(--border) !important;color:var(--text-dark) !important}
+  html[data-theme=dark] .apps-chip:hover{border-color:var(--accent) !important}
 }

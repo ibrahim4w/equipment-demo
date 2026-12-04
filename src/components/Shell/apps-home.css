@@ -1,23 +1,34 @@
-.apps-home{max-width:1320px;margin:0 auto;padding:6px 4px 20px}
-.apps-head h1{font-size:28px;font-weight:800;margin:0;color:var(--text-dark)}
-.apps-head p{font-size:14.5px;color:var(--muted);margin:6px 0 18px}
-.apps-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.apps-card{display:flex;gap:13px;align-items:flex-start;text-align:start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-height:112px;font:inherit;color:var(--text-dark);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
-.apps-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,27,51,.10);border-color:rgba(58,85,217,.35)}
-.apps-card:focus-visible{outline:3px solid rgba(58,85,217,.4)}
-.apps-card.is-primary{border-color:rgba(58,85,217,.3);box-shadow:0 2px 10px rgba(58,85,217,.08)}
-.apps-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
-.apps-ic .masaha-icon{width:22px;height:22px}
-.apps-tx{min-width:0;flex:1}
-.apps-tx b{display:block;font-size:16px;font-weight:800;margin-bottom:3px}
-.apps-tx small{display:block;font-size:13px;color:var(--muted);line-height:1.6}
-.apps-tx em{display:block;font-style:normal;font-size:12px;color:var(--muted);opacity:.75;margin-top:5px}
-.apps-chev{align-self:center;color:var(--muted);opacity:.5;font-size:22px;font-weight:700}
-.i1{background:#EEF2FF;color:#2F3F9E}.i2{background:#FFF1E8;color:#B4600C}.i3{background:#EAF7EF;color:#1B7A46}.i4{background:#F2EEFB;color:#5B3FA8}.i5{background:#E9F3FB;color:#1D5F8A}.i6{background:#F5F0E8;color:#8A6A2F}
-.apps-recent{display:flex;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
-.apps-recent>span{font-size:13px;font-weight:800;color:var(--muted);margin-inline-end:4px}
-.apps-chip{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-dark);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.apps-chip:hover{background:var(--bg-light)}
-@media(max-width:1200px){.apps-cards{grid-template-columns:repeat(3,1fr)}}
+.apps-home{max-width:1240px;margin:0 auto;padding:10px 4px 26px}
+.apps-head h1{font-size:28px;font-weight:800;margin:0;color:#0C1730}
+.apps-head p{font-size:15px;color:#3E4A62;margin:4px 0 12px}
+.apps-recent{display:flex;align-items:center;gap:9px;margin:0 0 14px;flex-wrap:wrap;padding:8px 14px;background:#fff;border:1px solid #CBD4E4;border-radius:14px}
+.apps-recent>span{font-size:14px;font-weight:800;color:#1B2F6B;margin-inline-end:6px}
+.apps-chip{height:36px;padding:0 16px;border-radius:999px;border:1.5px solid #B9C5E0;background:#F4F7FD;color:#14234F;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+.apps-chip:hover{background:#E4EBFA;border-color:#2B40C0}
+.apps-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.apps-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fff;border:1.5px solid #CBD4E4;border-radius:20px;padding:16px 12px 14px;min-height:0;font:inherit;color:#0C1730;cursor:pointer;box-shadow:0 2px 6px rgba(12,23,48,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.apps-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,35,90,.16);border-color:#2B40C0}
+.apps-card:focus-visible{outline:3px solid rgba(43,64,192,.45);outline-offset:2px}
+.apps-ic{width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;box-shadow:0 8px 16px rgba(12,23,48,.22),inset 0 -4px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.22)}
+.apps-ic .masaha-icon{width:34px;height:34px;stroke-width:2}
+.apps-tx{min-width:0;display:flex;flex-direction:column;gap:4px}
+.apps-tx b{display:block;font-size:17px;font-weight:800;color:#0C1730}
+.apps-tx small{display:block;font-size:13.5px;color:#3E4A62;line-height:1.55}
+.apps-tx em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:#1B2F6B;background:#E8EDFA;border-radius:999px;padding:2px 10px;margin-top:4px;align-self:center}
+.apps-chev{display:none}
+.i1{background:linear-gradient(145deg,#2B40C0,#14236E)}
+.i2{background:linear-gradient(145deg,#FF9A3D,#D9600A)}
+.i3{background:linear-gradient(145deg,#1E3A8A,#0F1F55)}
+.i4{background:linear-gradient(145deg,#F27B1F,#B94A06)}
+.i5{background:linear-gradient(145deg,#3B6FD8,#1A3E9E)}
+.i6{background:linear-gradient(145deg,#E26A10,#A63F05)}
+@media(max-width:1250px){.apps-cards{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:860px){.apps-cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.apps-cards{grid-template-columns:1fr}}
+@media(max-width:480px){.apps-cards{grid-template-columns:1fr 1fr;gap:12px}.apps-ic{width:72px;height:72px}}
+/* زر التطبيقات جنب اللوجو */
+.masaha-appsbtn{height:40px!important;padding:0 16px!important;background:#1B2F6B!important;border-color:#1B2F6B!important;color:#fff!important;font-size:15px!important;font-weight:800!important;border-radius:10px!important;gap:9px!important;transition:background .15s}
+.masaha-appsbtn:hover{background:#2B40C0!important}
+.masaha-appsbtn.is-active{background:#E8740C!important;border-color:#E8740C!important;color:#fff!important}
+.masaha-appsbtn .masaha-icon{display:none}
+.masaha-appsbtn .dots{width:18px;height:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5px}
+.masaha-appsbtn .dots i{background:#fff;border-radius:2px}

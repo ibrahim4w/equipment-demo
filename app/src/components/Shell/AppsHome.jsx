@@ -34,14 +34,14 @@ export default function AppsHome({ sections, onNavigate, user }) {
     return { name, first: s.items[0], count: s.items.length, meta: META[name] || { ic: 'file', c: 'i1', d: '' } }
   })
   return <div className="apps-home">
-    <div className="apps-head"><div><h1>التطبيقات</h1><p>اختر القسم اللي عايز تفتحه. الأقسام المتاحة ليك حسب صلاحيتك{user?.full_name ? ` (${user.full_name})` : ''}.</p></div></div>
+    <div className="apps-head"><div><h1>التطبيقات</h1><p>اضغط على القسم اللي عايزه. بتظهر لك الأقسام المتاحة حسب صلاحيتك{user?.full_name ? ` (${user.full_name})` : ''}.</p></div></div>
+    {chips.length > 0 && <div className="apps-recent"><span>آخر الصفحات</span>{chips.map((i) => <button type="button" key={i.key} className="apps-chip" onClick={() => onNavigate(i.key)}>{i.label}</button>)}</div>}
     <div className="apps-cards">
       {cards.map((c) => <button type="button" key={c.name} className={'apps-card'+(c.name==='المحاسبة'||c.name==='دليل المحاسب'?' is-primary':'')} onClick={() => onNavigate(c.first.key)}>
         <span className={'apps-ic '+c.meta.c}><MasahaIcon name={c.meta.ic} /></span>
-        <span className="apps-tx"><b>{c.name}</b><small>{c.meta.d}</small><em>{c.count > 1 ? `${c.count.toLocaleString('ar-EG')} صفحات` : 'صفحة واحدة'}</em></span>
+        <span className="apps-tx"><b>{c.name}</b><small>{c.meta.d}</small><em>{c.count > 1 ? `${c.count.toLocaleString('en-US')} صفحات` : 'صفحة واحدة'}</em></span>
         <span className="apps-chev" aria-hidden="true">‹</span>
       </button>)}
     </div>
-    {chips.length > 0 && <div className="apps-recent"><span>الأكثر استخداماً</span>{chips.map((i) => <button type="button" key={i.key} className="apps-chip" onClick={() => onNavigate(i.key)}>{i.label}</button>)}</div>}
   </div>
 }

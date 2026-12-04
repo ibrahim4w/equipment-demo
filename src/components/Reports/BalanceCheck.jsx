@@ -34,7 +34,7 @@ function Money({ v, signed }) {
   const n = Number(v)
   if (v == null || Number.isNaN(n)) return <span className="text-[var(--muted)]">—</span>
   const cls = signed ? (n > 0 ? 'text-green-700' : n < 0 ? 'text-red-600' : '') : ''
-  return <span className={`${cls} font-semibold`} dir="ltr">{signed && n > 0 ? '+' : ''}{num(n)}</span>
+  return <span className={`${cls} font-semibold`} dir="ltr">{signed && n > 0 ? '+' : ''}{n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
 }
 
 export default function BalanceCheck() {
@@ -228,11 +228,11 @@ export default function BalanceCheck() {
                         <td className={`${td} text-right`}>
                           {!dr && <span className="text-[var(--muted)] text-xs">لسه متعتمدش</span>}
                           {dr && dv === 0 && (
-                            <span className="text-green-700 text-xs font-semibold">✓ معتمد لحد {fmtDate(dr.as_of_date)} بـ {num(dr.saved_balance)} (بعد خصم الدفعات)</span>
+                            <span className="text-green-700 text-xs font-semibold">✓ معتمد لحد {fmtDate(dr.as_of_date)} بـ {Number(dr.saved_balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (بعد خصم الدفعات)</span>
                           )}
                           {dr && dv !== 0 && (
                             <span className="text-red-600 text-xs font-semibold">
-                              معتمد لحد {fmtDate(dr.as_of_date)} بـ {num(dr.saved_balance)} — واتغيّر <span dir="ltr">{dv > 0 ? '+' : ''}{num(dv)}</span>
+                              معتمد لحد {fmtDate(dr.as_of_date)} بـ {Number(dr.saved_balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} — واتغيّر <span dir="ltr">{dv > 0 ? '+' : ''}{Number(dv || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                             </span>
                           )}
                         </td>

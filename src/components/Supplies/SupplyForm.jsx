@@ -67,7 +67,7 @@ export default function SupplyForm({ currentUser }) {
   }
 
   const totalMeters =
-    tripCount && cubicCapacity ? (parseFloat(tripCount) * parseFloat(cubicCapacity)).toLocaleString() : '—'
+    tripCount && cubicCapacity ? (parseFloat(tripCount) * parseFloat(cubicCapacity)).toLocaleString('en-US') : '—'
 
   async function handleSubmit(e) {
     e.preventDefault()
