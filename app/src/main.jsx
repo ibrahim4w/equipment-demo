@@ -10,6 +10,7 @@ import './unified.css'
 import './smooth.css'
 import './demo-design.css'
 import './readability.css'
+import './masaha-v9.css'
 
 
 createRoot(document.getElementById('root')).render(

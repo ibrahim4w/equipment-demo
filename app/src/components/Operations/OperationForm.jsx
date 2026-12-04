@@ -10,6 +10,7 @@ import CurrencyField from '../common/CurrencyField'
 import { useToast } from '../common/Toast'
 import { localDate, fmtDate } from '../../utils/dates'
 import AnimatedFormBackground from '../common/AnimatedFormBackground'
+import DateField from '../common/DateField'
 import { scopeClientsQuery } from '../../utils/siteScope'
 import ApprovalDialog from '../Approvals/ApprovalDialog'
 import { S as AP, blockedReason, reasonText as apReasonText, notifyChanged as apNotify } from '../../utils/approvalRequests'
@@ -731,12 +732,7 @@ export default function OperationForm({ currentUser, workType = '', onNavigate }
           <form onSubmit={handleSubmit} className="masaha-fields space-y-4">
             <div>
               <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">التاريخ</label>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-md px-3.5 py-3 text-[var(--text-dark)] text-sm outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={date} onChange={setDate} className="w-full" />
               {date !== localDate() && (
                 <p className="text-xs text-[var(--accent-text)] mt-1.5">
                   ⚠️ التاريخ مش النهاردة — لسه محدد آخر تاريخ اخترته قبل كده

@@ -164,13 +164,15 @@ function seedEntries(table, year) {
   const jr = (code) => table('journals').find((j) => j.code === code).id
   const base = `${year}-${String(new Date().getMonth() + 1).padStart(2, '0')}-01`
   const rows = [
-    ['OPN', base, 'قيد افتتاحي — أرصدة أول السنة', [
-      ['1101', 'معدات وآلات', 3180000, 0],
-      ['1401', 'الخزنة الرئيسية', 200000, 0],
+    // قيد افتتاحي مطابق لشاشة «الأرصدة الافتتاحية» بالظبط (نفس الأرقام اللي الشاشة بتقترحها)
+    ['OPN', base, 'الأرصدة الافتتاحية', [
+      ['1101', 'أصول ثابتة — معدات', 3180000, 0],
+      ['1401', 'الخزنة الرئيسية', 250000, 0],
       ['1403', 'بنك مصر', 820000, 0],
-      ['1301', 'عملاء — مقاولات', 640400, 0],
-      ['2101', 'موردون — معدات وتشغيل', 0, 1420300],
-      ['3101', 'رأس المال', 0, 3420100],
+      ['1301', 'عملاء — مقاولات', 57000, 0],
+      ['1201', 'مخزون السولار', 300000, 0],
+      ['2101', 'موردون — معدات وتشغيل', 0, 41800],
+      ['3101', 'رأس المال', 0, 4565200],
     ]],
     ['OPR', addDays(base, 3), 'تشغيل حفار PC200 — 240 ساعة — مؤسسة الأمل', [
       ['5101', 'تشغيل حفار PC200', 97000, 0],
@@ -204,7 +206,7 @@ function seedEntries(table, year) {
     const id = table('journal_entries').length + 1
     table('journal_entries').push({
       id, journal_id: jr(jcode), entry_no: `${jcode}-${year}-${pad4(idx + 1)}`, entry_date: date,
-      description: desc, status: 'posted', source_type: 'manual', source_id: null,
+      description: desc, status: 'posted', source_type: jcode === 'OPN' ? 'opening' : 'manual', source_id: null,
       amount: money(lines.reduce((t, l) => t + num(l[2]), 0)),
       posted_at: date + 'T10:00:00Z', created_at: date + 'T09:00:00Z',
     })
@@ -289,6 +291,7 @@ export function postEntry(table, args) {
 export function reverseEntry(table, args) {
   const e = table('journal_entries').find((x) => x.id === Number(args.p_entry))
   if (!e || e.status !== 'posted') return { __error: 'القيد العكسي لقيد مرحَّل فقط' }
+  if (table('journal_entries').some((x) => x.reversal_of === e.id)) return { __error: `القيد ${e.entry_no} اتعمله عكس قبل كده` }
   const date = args.p_date || todayISO()
   const p = periodOf(table, date)
   if (!p || p.status === 'closed') return { __error: 'تاريخ القيد العكسي داخل فترة مقفولة' }
@@ -309,7 +312,7 @@ export function reverseEntry(table, args) {
   })
   const posted = postEntry(table, { p_entry: rev.id })
   if (posted.__error) return posted
-  e.status = 'reversed'
+  // القيد الأصلي بيفضل مرحّل، والعكسي بيتسجل جنبه — الاتنين في الدفتر فبيتلاغوا (زي أي دفتر أستاذ)
   return posted
 }
 
@@ -403,13 +406,20 @@ export function moneyAccountBalances(table) {
     const k = String(m.account_id)
     mv[k] = num(mv[k]) + (m.direction === 'in' ? num(m.amount) : -num(m.amount))
   })
+  // الدفعات اللي خرجت من الخزنة/البنك (عمليات «سلفة» مربوطة بحساب) بتتخصم زي treasury_summary
+  const pay = {}
+  table('operations').filter((o) => o.is_active !== false && o.operation_type === 'سلفة').forEach((o) => {
+    const src = table('operation_money_source').find((s) => String(s.operation_id) === String(o.id))
+    const k = src ? String(src.account_id) : (String((table('money_accounts')[0] || {}).id) || 'none')
+    pay[k] = num(pay[k]) + num(o.advance_amount)
+  })
   const posted = new Set(table('journal_entries').filter((e) => e.status === 'posted').map((e) => e.id))
   const gl = {}
   table('journal_lines').filter((l) => posted.has(l.entry_id)).forEach((l) => {
     gl[l.account_code] = num(gl[l.account_code]) + num(l.debit) - num(l.credit)
   })
   return table('money_accounts').map((a) => {
-    const book = money(num(a.opening_balance) + num(mv[String(a.id)]))
+    const book = money(num(a.opening_balance) + num(mv[String(a.id)]) - num(pay[String(a.id)]))
     const bookGl = a.account_code ? money(gl[a.account_code]) : 0
     return {
       id: a.id, name: a.name, kind: a.kind, account_code: a.account_code || null,
@@ -443,6 +453,81 @@ export function balanceSheet(table, asOf) {
   return out
 }
 
+
+/* ---------- الأرصدة الافتتاحية (نفس acc_opening_suggestions / acc_import_opening) ---------- */
+export function openingSuggestions(table) {
+  const out = []
+  table('suppliers').forEach((s) => {
+    if (num(s.opening_balance)) out.push({ sort_key: 1, account_code: '2101', label: 'رصيد افتتاحي — ' + s.name, party_type: 'supplier', party_id: s.id, debit: 0, credit: money(s.opening_balance) })
+  })
+  table('money_accounts').forEach((a) => {
+    if (num(a.opening_balance) && a.is_active !== false) out.push({ sort_key: 2, account_code: a.account_code || (a.kind === 'bank' ? '1403' : '1401'), label: 'رصيد افتتاحي — ' + a.name, party_type: null, party_id: a.id, debit: Math.max(money(a.opening_balance), 0), credit: Math.max(-money(a.opening_balance), 0) })
+  })
+  table('client_opening_money').forEach((m) => {
+    const c = table('clients').find((x) => x.id === m.client_id)
+    if (num(m.amount) && c) out.push({ sort_key: 3, account_code: m.kind === 'supply' ? '1302' : '1301', label: 'رصيد افتتاحي — ' + c.name + ' (' + (m.kind === 'supply' ? 'توريدات' : 'معدات') + ')', party_type: 'client', party_id: c.id, debit: Math.max(money(m.amount), 0), credit: Math.max(-money(m.amount), 0) })
+  })
+  const fuel = table('fuel_stock_movements').filter((f) => f.kind === 'opening' && f.is_active !== false).reduce((s, f) => s + num(f.liters) * num(f.unit_price), 0)
+  if (fuel) out.push({ sort_key: 4, account_code: '1201', label: 'رصيد افتتاحي — مخزون السولار', party_type: null, party_id: null, debit: money(fuel), credit: 0 })
+  // الديمو بس: أصل ثابت + رأس المال، عشان الجدول يطابق القيد الافتتاحي الموجود في العرض
+  const debit = out.reduce((s, r) => s + num(r.debit), 0)
+  const credit = out.reduce((s, r) => s + num(r.credit), 0)
+  out.push({ sort_key: 0, account_code: '1101', label: 'رصيد افتتاحي — أصول ثابتة (معدات)', party_type: null, party_id: null, debit: 3180000, credit: 0 })
+  out.push({ sort_key: 5, account_code: '3101', label: 'رصيد افتتاحي — رأس المال', party_type: null, party_id: null, debit: 0, credit: money(debit + 3180000 - credit) })
+  return out.sort((a, b) => a.sort_key - b.sort_key || String(a.label).localeCompare(String(b.label)))
+}
+
+export function openingStatus(table) {
+  const e = table('journal_entries').filter((x) => x.source_type === 'opening' && x.status === 'posted').pop()
+  if (!e) return { done: false }
+  const t = totalsOf(table, e.id)
+  return { done: true, entry_id: e.id, entry_no: e.entry_no, date: e.entry_date, lines: t.count, debit: t.debit, credit: t.credit }
+}
+
+export function importOpening(table, args) {
+  const lines = (args.p_lines || []).filter((l) => l.account_code && (num(l.debit) > 0 || num(l.credit) > 0))
+  if (!lines.length) return { __error: 'مفيش سطور فيها مبالغ' }
+  const old = table('journal_entries').filter((e) => e.source_type === 'opening' && e.status === 'posted').pop()
+  if (old) {
+    if (!args.p_replace) return { __error: 'القيود الافتتاحية اتسجلت قبل كده (قيد ' + old.entry_no + '). علّم على «استبدال».' }
+    reverseEntry(table, { p_entry: old.id })
+  }
+  const td = money(lines.reduce((s, l) => s + num(l.debit), 0))
+  const tc = money(lines.reduce((s, l) => s + num(l.credit), 0))
+  const diff = money(td - tc)
+  const all = lines.map((l) => ({ account_code: l.account_code, debit: num(l.debit), credit: num(l.credit), description: l.description || 'رصيد افتتاحي', party_type: l.party_type, party_id: l.party_id }))
+  if (diff > 0.004) all.push({ account_code: '6201', credit: diff, description: 'قيد افتتاحي (حساب مقابل)' })
+  else if (diff < -0.004) all.push({ account_code: '6201', debit: -diff, description: 'قيد افتتاحي (حساب مقابل)' })
+  const j = table('journals').find((x) => x.code === 'OPN')
+  const e = saveEntry(table, { p_journal_id: j.id, p_entry_date: args.p_date, p_description: 'الأرصدة الافتتاحية', p_lines: all, p_source_type: 'opening', p_post: true })
+  if (e.__error) return e
+  return { entry_id: e.id, entry_no: e.entry_no, date: e.entry_date, lines: lines.length, total_debit: td, total_credit: tc, difference: diff }
+}
+
+/* ---------- المطابقة المحفوظة (نفس acc_reconciliation_*) ---------- */
+export function reconSave(table, args) {
+  const bal = moneyAccountBalances(table).find((r) => String(r.id) === String(args.p_account))
+  if (!bal) return { __error: 'الخزنة/البنك غير موجود' }
+  const diff = money(num(bal.book_balance) - num(args.p_statement_closing))
+  const list = table('acc_reconciliations')
+  const ex = list.find((r) => String(r.account_id) === String(args.p_account) && r.period_from === args.p_from && r.period_to === args.p_to)
+  const row = {
+    id: ex ? ex.id : list.length + 1, account_id: args.p_account, account_name: bal.name,
+    period_from: args.p_from, period_to: args.p_to, statement_opening: args.p_statement_opening ?? null,
+    statement_closing: money(args.p_statement_closing), book_balance: num(bal.book_balance),
+    gl_balance: bal.account_code ? num(bal.gl_balance) : null, diff, status: 'saved',
+    note: args.p_note || null, created_at: new Date().toISOString(),
+  }
+  if (ex) Object.assign(ex, row); else list.push(row)
+  return { id: row.id, account_id: row.account_id, book_balance: row.book_balance, gl_balance: row.gl_balance, diff, status: 'saved', period_to: row.period_to }
+}
+
+export function reconList(table, args) {
+  let rows = table('acc_reconciliations').slice()
+  if (args.p_account) rows = rows.filter((r) => String(r.account_id) === String(args.p_account))
+  return rows.sort((a, b) => (a.period_to === b.period_to ? b.id - a.id : a.period_to < b.period_to ? 1 : -1)).slice(0, args.p_limit || 100)
+}
+
 /* ---------- الواجهة اللي الشاشات بتكلمها (نفس أسماء دوال القاعدة) ---------- */
 export function accRpc(name, args, table) {
   ensureSeed(table)
@@ -464,6 +549,21 @@ export function accRpc(name, args, table) {
       return { ...e, lines: linesOf(table, e.id), totals: totalsOf(table, e.id) }
     }
     case 'acc_next_no': return nextNo(table, args.p_journal, args.p_date)
+    case 'acc_opening_suggestions': return openingSuggestions(table)
+    case 'acc_opening_status': return openingStatus(table)
+    case 'acc_import_opening': return importOpening(table, args)
+    case 'acc_reconciliation_save': return reconSave(table, args)
+    case 'acc_reconciliation_list': return reconList(table, args)
+    case 'acc_reconciliation_set_status': {
+      const r = table('acc_reconciliations').find((x) => String(x.id) === String(args.p_id))
+      if (r) r.status = args.p_status
+      return null
+    }
+    case 'acc_reconciliation_delete': {
+      const i = table('acc_reconciliations').findIndex((x) => String(x.id) === String(args.p_id))
+      if (i >= 0) table('acc_reconciliations').splice(i, 1)
+      return null
+    }
     default: return undefined
   }
 }

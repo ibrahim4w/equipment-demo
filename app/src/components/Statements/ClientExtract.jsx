@@ -10,6 +10,7 @@ import ExtractSheet from './extract/ExtractSheet'
 import ExtractSetupPanel from './extract/ExtractSetupPanel'
 import EquipmentLabelsPanel from './extract/EquipmentLabelsPanel'
 import { usePrintName, periodPart } from '../../utils/printName'
+import DateField from '../common/DateField'
 
 // لوجو الشركة (اختياري): حط ملف src/assets/logo.png (أو jpg / svg / webp) وهيظهر في رأس المستخلص
 const logoModules = import.meta.glob('../../assets/logo.{png,jpg,jpeg,svg,webp}', { eager: true, import: 'default' })
@@ -422,11 +423,11 @@ export default function ClientExtract({ currentUser, initialClientId }) {
               <div className="grid md:grid-cols-2 gap-5 items-end">
                 <div>
                   <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">من تاريخ</label>
-                  <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className={inputCls} />
+                  <DateField value={fromDate} onChange={(v) => setFromDate(v)} ariaLabel="من تاريخ" />
                 </div>
                 <div>
                   <label className="block text-[var(--text-dark)] text-sm font-semibold mb-1.5">إلى تاريخ</label>
-                  <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className={inputCls} />
+                  <DateField value={toDate} onChange={(v) => setToDate(v)} ariaLabel="إلى تاريخ" />
                 </div>
               </div>
 

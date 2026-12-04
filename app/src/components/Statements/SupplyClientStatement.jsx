@@ -7,6 +7,7 @@ import OwnDataNotice from '../common/OwnDataNotice'
 import { usePersistentState } from '../../utils/usePersistentState'
 import { scopeClientsQuery, scopeSuppliesQuery } from '../../utils/siteScope'
 import { usePrintName, periodPart } from '../../utils/printName'
+import DateField from '../common/DateField'
 
 export default function SupplyClientStatement({ currentUser, initialClientId }) {
   const [clients, setClients] = useState([])
@@ -103,21 +104,11 @@ export default function SupplyClientStatement({ currentUser, initialClientId }) 
             </div>
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">من تاريخ</label>
-              <input
-                type="date"
-                value={fromDate}
-                onChange={(e) => setFromDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={fromDate} onChange={(v) => setFromDate(v)} ariaLabel="من تاريخ" />
             </div>
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">إلى تاريخ</label>
-              <input
-                type="date"
-                value={toDate}
-                onChange={(e) => setToDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={toDate} onChange={(v) => setToDate(v)} ariaLabel="إلى تاريخ" />
             </div>
             <button
               onClick={() => window.print()}

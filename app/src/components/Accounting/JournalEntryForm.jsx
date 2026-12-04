@@ -17,6 +17,7 @@ export default function JournalEntryForm({ payload, onNavigate }) {
   const [lines, setLines] = useState([emptyLine(), emptyLine()])
   const [msg, setMsg] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [reversedBy, setReversedBy] = useState(null)
 
   const entryId = payload && payload.entryId
 
@@ -33,6 +34,8 @@ export default function JournalEntryForm({ payload, onNavigate }) {
       setAccounts(a.data || [])
       setPeriods(p.data || [])
       if (entryId) {
+        const rv = await supabase.from('journal_entries').select('entry_no').eq('reversal_of', entryId)
+        setReversedBy((rv.data && rv.data[0] && rv.data[0].entry_no) || null)
         const { data } = await supabase.rpc('acc_entry_detail', { p_entry: entryId })
         if (data) {
           setEntry(data)
@@ -127,8 +130,11 @@ export default function JournalEntryForm({ payload, onNavigate }) {
             {entry && entry.status === 'draft' && (
               <button type="button" disabled={busy} className="px-4 py-2 rounded-lg bg-[var(--primary)] text-white text-sm font-bold disabled:opacity-50" onClick={postExisting}>ترحيل القيد</button>
             )}
-            {entry && entry.status === 'posted' && (
+            {entry && entry.status === 'posted' && !reversedBy && (
               <button type="button" disabled={busy} className="px-4 py-2 rounded-lg border border-[var(--border)] text-sm font-bold" onClick={reverse}>قيد عكسي</button>
+            )}
+            {entry && entry.status === 'posted' && reversedBy && (
+              <span className="text-xs font-bold text-[var(--muted)]">اتعمل له قيد عكسي {reversedBy}</span>
             )}
             {!readOnly && (
               <>

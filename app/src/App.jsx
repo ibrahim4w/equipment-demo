@@ -25,6 +25,7 @@ import TrialBalance from './components/Accounting/TrialBalance'
 import FiscalPeriods from './components/Accounting/FiscalPeriods'
 import FinancialStatements from './components/Accounting/FinancialStatements'
 import BankReconciliation from './components/Accounting/BankReconciliation'
+import OpeningBalances from './components/Accounting/OpeningBalances'
 import { setPrintFallback } from "./utils/printName";
 import WorkReport from "./components/Reports/WorkReport";
 import SuppliesReport from "./components/Reports/SuppliesReport";
@@ -36,6 +37,7 @@ import { ToastProvider } from "./components/common/Toast";
 import ThemeToggle from "./components/common/ThemeToggle";
 import ErpShell from "./components/Shell/ErpShell";
 import AppsHome, { pushRecent } from "./components/Shell/AppsHome";
+import Welcome from "./components/Demo/Welcome";
 import EntryPanel from "./components/Demo/EntryPanel";
 import HelpBox from "./components/Demo/HelpBox";
 import Guide from "./components/Demo/Guide";
@@ -61,7 +63,7 @@ const appsCtxRef = { current: { sections: [] } };
 const NAV_SECTIONS = [
   {
     section: null,
-    items: [{ key: "apps", label: "التطبيقات", alwaysShow: true, navHidden: true, render: (user, _p, nav) => <AppsHome {...appsCtxRef.current} onNavigate={nav} user={user} /> }, { key: "dashboard", label: "الرئيسية", render: (user, _payload, nav) => <Dashboard currentUser={user} onNavigate={nav} /> }],
+    items: [{ key: "welcome", label: "الشرح", alwaysShow: true, navHidden: true, render: (_u, _p, nav) => <Welcome onNavigate={nav} /> }, { key: "apps", label: "التطبيقات", alwaysShow: true, navHidden: true, render: (user, _p, nav) => <AppsHome {...appsCtxRef.current} onNavigate={nav} user={user} /> }, { key: "dashboard", label: "الرئيسية", render: (user, _payload, nav) => <Dashboard currentUser={user} onNavigate={nav} /> }],
   },
   {
     section: "التسجيل",
@@ -109,6 +111,7 @@ const NAV_SECTIONS = [
     icon: "master",
     items: [
       { key: "chart", label: "دليل الحسابات", managerOnly: true, render: () => <ChartOfAccounts /> },
+      { key: "openingBalances", label: "الأرصدة الافتتاحية", managerOnly: true, render: () => <OpeningBalances /> },
       { key: "journals", label: "القيود اليومية", managerOnly: true, render: (_u, _p, nav) => <JournalsScreen onNavigate={nav} /> },
       { key: "journalEntry", label: "قيد يومية", managerOnly: true, render: (_u, payload, nav) => <JournalEntryForm payload={payload} onNavigate={nav} /> },
       { key: "ledger", label: "دفتر الأستاذ", managerOnly: true, render: () => <GeneralLedger /> },
@@ -431,7 +434,10 @@ function App() {
   );
 
   appsCtxRef.current = { sections: visibleSections.map((s) => ({ ...s, items: s.items.filter((i) => !i.navHidden) })).filter((s) => s.items.length > 0) };
-  pushRecent(currentItem.key);
+  if (currentItem.key !== "welcome") pushRecent(currentItem.key);
+
+  // صفحة الشرح: بتعرض لوحدها من غير إطار النظام (زي شاشة الدخول) — الشريط الأسود تحت بيفضل ظاهر
+  if (currentItem.key === "welcome") return <Welcome onNavigate={navigateTo} />
 
   // العرض الجديد (شكل ERP): إطار بس، والصفحات والحسابات جواه زي ما هي
   return (

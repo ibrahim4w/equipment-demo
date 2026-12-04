@@ -19,16 +19,20 @@ export default function JournalsScreen({ onNavigate }) {
   useEffect(() => {
     let alive = true
     ;(async () => {
-      const [j, e, r, l] = await Promise.all([
+      const [j, e, r] = await Promise.all([
         supabase.from('journals').select('*').order('id'),
         supabase.from('journal_entries').select('*').order('entry_date', { ascending: false }).limit(200),
         supabase.from('accounting_outbox').select('*').eq('status', 'needs_review'),
-        supabase.from('journal_lines').select('entry_id,debit').limit(5000),
       ])
       if (!alive) return
+      const rows = e.data || []
       setJournals(j.data || [])
-      setEntries(e.data || [])
+      setEntries(rows)
       setReview(r.data || [])
+      // سطور القيود المعروضة بس — لو قرينا أول ٥٠٠٠ سطر بس، القيود الجديدة بتطلع بمبلغ صفر
+      const ids = rows.map((x) => x.id)
+      const l = ids.length ? await supabase.from('journal_lines').select('entry_id,debit').in('entry_id', ids) : { data: [] }
+      if (!alive) return
       const am = {}
       ;(l.data || []).forEach((x) => { am[x.entry_id] = (am[x.entry_id] || 0) + Number(x.debit || 0) })
       setAmounts(am)
@@ -38,7 +42,7 @@ export default function JournalsScreen({ onNavigate }) {
   }, [])
 
   const jName = (id) => (journals.find((x) => x.id === id) || {}).code || '—'
-  const shown = entries.filter((e) => !filter || e.status === filter)
+  const shown = entries.filter((e) => !filter || (filter === 'reversal' ? !!e.reversal_of : e.status === filter))
   const drafts = entries.filter((e) => e.status === 'draft').length
   const month = new Date().toISOString().slice(0, 7)
   const thisMonth = entries.filter((e) => String(e.entry_date).slice(0, 7) === month).length
@@ -94,7 +98,7 @@ export default function JournalsScreen({ onNavigate }) {
                 <option value="">الكل</option>
                 <option value="draft">مسودات</option>
                 <option value="posted">مرحّل</option>
-                <option value="reversed">معكوس</option>
+                <option value="reversal">قيود عكسية</option>
               </select>
               <button type="button" className="px-4 py-2 rounded-lg bg-[var(--primary)] text-white text-sm font-bold" onClick={() => onNavigate && onNavigate('journalEntry')}>+ قيد يدوي</button>
             </>
@@ -124,7 +128,10 @@ export default function JournalsScreen({ onNavigate }) {
                   <tr key={e.id}>
                     <td className="px-4 py-2.5 text-center num font-bold border-b border-[var(--border)]">{e.entry_no || '—'}</td>
                     <td className="px-4 py-2.5 text-center num border-b border-[var(--border)]">{String(e.entry_date).split('-').reverse().join('/')}</td>
-                    <td className="px-4 py-2.5 border-b border-[var(--border)]">{e.description || '—'}</td>
+                    <td className="px-4 py-2.5 border-b border-[var(--border)]">
+                      {e.reversal_of ? <Pill tone="grey">عكسي</Pill> : null}
+                      <span className={e.reversal_of ? 'ms-2' : ''}>{e.description || '—'}</span>
+                    </td>
                     <td className="px-4 py-2.5 text-center border-b border-[var(--border)]"><Pill>{jName(e.journal_id)}</Pill></td>
                     <td className="px-4 py-2.5 text-center num border-b border-[var(--border)] font-semibold">{money(amounts[e.id] || 0)}</td>
                     <td className="px-4 py-2.5 text-center border-b border-[var(--border)]"><Pill tone={st.tone}>{st.label}</Pill></td>

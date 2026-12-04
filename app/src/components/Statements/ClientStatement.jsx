@@ -10,6 +10,7 @@ import { useBasisInfo, opBasisLabel } from '../../utils/equipmentBases'
 import { usePersistentState } from '../../utils/usePersistentState'
 import { scopeClientsQuery, scopeOperationsQuery } from '../../utils/siteScope'
 import { usePrintName, periodPart } from '../../utils/printName'
+import DateField from '../common/DateField'
 
 export default function ClientStatement({ currentUser, initialClientId }) {
   const basisInfo = useBasisInfo()
@@ -156,21 +157,11 @@ export default function ClientStatement({ currentUser, initialClientId }) {
           <div className="flex flex-wrap gap-4 items-end mb-4">
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">من تاريخ</label>
-              <input
-                type="date"
-                value={fromDate}
-                onChange={(e) => setFromDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={fromDate} onChange={(v) => setFromDate(v)} ariaLabel="من تاريخ" />
             </div>
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">إلى تاريخ</label>
-              <input
-                type="date"
-                value={toDate}
-                onChange={(e) => setToDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={toDate} onChange={(v) => setToDate(v)} ariaLabel="إلى تاريخ" />
             </div>
 
             <div className="min-w-[260px]">

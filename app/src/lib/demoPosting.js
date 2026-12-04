@@ -69,9 +69,11 @@ export function buildEntry(table, name, row, rules = getRules()) {
     }
     if (t === 'سلفة') {
       const v = num(row.advance_amount); if (v <= 0) return null
+      const src = table('operation_money_source').find((x) => String(x.operation_id) === String(row.id))
+      const from = src ? cashCode(table, src.account_id) : '1401'
       return { journal: 'TRS', date: row.operation_date, description: `دفعة لـ ${sup}`, lines: [
         L('2101', v, 0, { party_type: 'supplier', party_id: row.supplier_id, description: `دفعة ${sup}` }),
-        L('1401', 0, v, { description: 'من الخزنة' }),
+        L(from, 0, v, { description: 'من الخزنة' }),
       ] }
     }
     return null
@@ -153,8 +155,10 @@ export function reverseFor(table, name, row) {
 
 /* قيود لكل البيانات التجريبية الموجودة، عشان التقارير تبان مليانة أول ما المحاسب يفتح */
 export function backfill(table) {
-  ;['operations', 'supplies', 'fuel_stock_movements'].forEach((name) => {
-    table(name).filter((r) => r.is_active !== false && !(name === 'fuel_stock_movements' && r.kind === 'opening')).forEach((r) => postFor(table, name, r, { quiet: true }))
+  ;['operations', 'supplies', 'fuel_stock_movements', 'money_movements'].forEach((name) => {
+    table(name).filter((r) => r.is_active !== false
+      && !(name === 'fuel_stock_movements' && r.kind === 'opening')
+      && !(name === 'money_movements' && r.transfer_group)).forEach((r) => postFor(table, name, r, { quiet: true }))
   })
 }
 

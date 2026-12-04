@@ -17,6 +17,7 @@ import { dateInCairo, fmtDate } from '../../utils/dates'
 import OperationBreakdownCards from '../common/OperationBreakdownCards'
 import { usePrintName, periodPart } from '../../utils/printName'
 import { money } from '../../utils/format'
+import DateField from '../common/DateField'
 
 export default function SupplierStatement({ currentUser, initialSupplierId }) {
   const basisInfo = useBasisInfo()
@@ -287,35 +288,16 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
 
   return (
     <div className="max-w-[1600px] mx-auto p-6">
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
-        <div
-          className="h-1 w-full"
-          style={{
-            background: 'var(--accent)',
-          }}
-        ></div>
-
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm masaha-list-card">
         <div className="p-6">
-          <h2 className="text-xl font-bold text-[var(--text-dark)] mb-6">كشف حساب المورد</h2>
-
-          <div className="flex flex-wrap gap-4 items-end mb-4">
+          <div className="masaha-toolbar">
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">من تاريخ</label>
-              <input
-                type="date"
-                value={fromDate}
-                onChange={(e) => setFromDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={fromDate} onChange={(v) => setFromDate(v)} ariaLabel="من تاريخ" />
             </div>
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">إلى تاريخ</label>
-              <input
-                type="date"
-                value={toDate}
-                onChange={(e) => setToDate(e.target.value)}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={toDate} onChange={(v) => setToDate(v)} ariaLabel="إلى تاريخ" />
             </div>
 
             <div className="min-w-[220px]">
@@ -374,7 +356,23 @@ export default function SupplierStatement({ currentUser, initialSupplierId }) {
           )}
 
           {!supplierId && (
-            <div className="text-center py-12 text-[var(--muted)] text-sm">اختر موردًا لعرض كشف حسابه</div>
+            <div className="masaha-empty">
+              <div className="masaha-empty-ic">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 12h7M9 16h5" />
+                </svg>
+              </div>
+              <b>ابدأ باختيار مورد</b>
+              <p>اختار المورد من القائمة فوق، وهيظهر كشف حسابه كامل: الحركات والرصيد وآخر التعاملات.</p>
+              {suppliers.length > 0 && (
+                <div className="masaha-empty-chips">
+                  <span>اختار بسرعة:</span>
+                  {suppliers.slice(0, 3).map((sp) => (
+                    <button key={sp.value} type="button" onClick={() => setSupplierId(sp.value)}>{sp.label}</button>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
 
           {supplierId && (

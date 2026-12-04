@@ -20,6 +20,7 @@ import { canEditOperation } from "../../utils/editWindow";
 import { scopeClientsQuery, scopeOperationsQuery } from "../../utils/siteScope";
 import OperationBreakdownCards from "../common/OperationBreakdownCards";
 import { usePrintName, periodPart } from "../../utils/printName";
+import DateField from '../common/DateField'
 
 const TYPE_TABS = [
   { value: "all", label: "الكل" },
@@ -519,11 +520,10 @@ export default function OperationsList({ currentUser, initialFilters }) {
 
   return (
     <div className="max-w-[1600px] mx-auto p-6">
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
+      <div ref={topRef} className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm masaha-list-card">
         <div className="p-6 border-b border-[var(--border)]">
-          <div className="flex flex-wrap gap-4 items-end justify-between mb-4">
-            <h2 ref={topRef} className="text-xl font-bold text-[var(--text-dark)]">سجل العمليات</h2>
-          </div>
+          {/* v9: شريط أدوات واحد (النوع + البحث + التواريخ) بدل صفوف متستفة */}
+          <div className="masaha-toolbar">
 
           {/* تابات النوع: الكل / تشغيل / سولار / الدفعات (للمدير بس) */}
           {isManager && (
@@ -558,21 +558,11 @@ export default function OperationsList({ currentUser, initialFilters }) {
           <div className="flex flex-wrap gap-3 items-end mb-4">
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">من تاريخ</label>
-              <input
-                type="date"
-                value={effFrom}
-                onChange={(e) => { setToDate(effTo); setWeekOffset(null); setFromDate(e.target.value); }}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={effFrom} onChange={(v) => { setToDate(effTo); setWeekOffset(null); setFromDate(v); }} ariaLabel="من تاريخ" />
             </div>
             <div>
               <label className="block text-[var(--muted)] text-xs font-semibold mb-1">إلى تاريخ</label>
-              <input
-                type="date"
-                value={effTo}
-                onChange={(e) => { setFromDate(effFrom); setWeekOffset(null); setToDate(e.target.value); }}
-                className="bg-[var(--surface)] border border-[var(--border)] rounded-md px-3 py-2 text-sm text-[var(--text-dark)] outline-none focus:border-[var(--accent)]"
-              />
+              <DateField value={effTo} onChange={(v) => { setFromDate(effFrom); setWeekOffset(null); setToDate(v); }} ariaLabel="إلى تاريخ" />
             </div>
             {customRange && (
               <button
@@ -611,6 +601,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
               </button>
             )}
           </div>
+          </div>
 
           {!customRange && filterActive && !focus && (
             <div className="mb-4 text-xs font-semibold text-[var(--accent-text)]">
@@ -618,7 +609,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-3 items-end justify-between mb-4">
+          <div className="masaha-toolbar2">
             {/* فلترة الصفحة */}
             <div className="flex flex-wrap gap-3 items-end">
               <div className="min-w-[180px]">
@@ -688,7 +679,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
           )}
 
           {visibleOperations.length > 0 && (
-            <div className="flex flex-wrap gap-3 mb-4">
+            <div className="masaha-totals">
               <div className="px-4 py-2.5 rounded-md bg-[var(--bg-light)] border border-[var(--border)]">
                 <span className="text-[var(--muted)] text-xs">عدد العمليات: </span>
                 <span className="text-[var(--text-dark)] font-bold text-sm">{num(summary.count, 0)}</span>
@@ -712,7 +703,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
                 </div>
               )}
               {summary.trips > 0 && (
-                <div className="px-4 py-2.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/30">
+                <div className="masaha-total-hl px-4 py-2.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/30">
                   <span className="text-[var(--accent-text)] text-xs">إجمالي الأمتار: </span>
                   <span className="text-[var(--text-dark)] font-bold text-sm">{num(summary.meters)} م³</span>
                 </div>
@@ -730,7 +721,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
                 </div>
               )}
               {isManager && (
-                <div className="px-4 py-2.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/30">
+                <div className="masaha-total-hl px-4 py-2.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/30">
                   <span className="text-[var(--accent-text)] text-xs">صافي المبلغ: </span>
                   <span className="text-[var(--text-dark)] font-bold text-sm">{money(summary.net)}</span>
                 </div>
@@ -844,8 +835,8 @@ export default function OperationsList({ currentUser, initialFilters }) {
           </div>
         )}
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse border border-[var(--border)]">
+        <div className="overflow-x-auto masaha-table-wrap masaha-ops-table">
+          <table className="w-full text-sm border-collapse border border-[var(--border)]" data-cols={colCount}>
             <thead>
               <tr className="text-[var(--muted)] text-xs uppercase tracking-wide">
                 {isManager && (
@@ -924,7 +915,7 @@ export default function OperationsList({ currentUser, initialFilters }) {
                       )}
                       <td className="px-4 py-4 text-[var(--muted)] border border-[var(--border)] text-center">{idx + 1}</td>
                       <td className="px-5 py-4 text-[var(--text-dark)] whitespace-nowrap border border-[var(--border)] text-center">
-                        {op.operation_date}
+                        {fmtDate(op.operation_date)}
                       </td>
                       <td className="px-5 py-4 border border-[var(--border)] text-center">
                         <span className={`text-xs px-3 py-1.5 rounded-full border font-medium ${typeColor(op.operation_type)}`}>
